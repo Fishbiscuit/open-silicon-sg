@@ -6,28 +6,38 @@ hero_lede: >
   We bring people together in Singapore to design chips with open tools and
   work towards making them.
 
+# The "Get involved" links below the opening animation. Remove the list to hide the section.
+join_title: Get involved
+join:
+  - label: Join our events
+    text: >
+      Come to ArtScience Museum for *In the Ether 3.0*. Catch the public programme
+      of *Sanctuary as Care* on 3–4 December or join one of the last two
+      *Make Your Own Chip* workshops on 5 and 6 December.
+    action: See what’s on
+    href: "#events"
+  - label: Follow our channel
+    text: Get announcements about new workshops, events and ways to get involved.
+    action: Follow us on Telegram
+    href: https://t.me/opensiliconsg
+  - label: Reach out
+    text: Have an idea for a workshop, a project or something we could build together? We’d love to hear from you.
+    action: ops@qedenterprise.com
+    href: mailto:ops@qedenterprise.com
+
 events_eyebrow: Events
 events_title: What's on
 events_emphasis: on
 events_support_label: Workshops supported by
 
-exhibition_title: In the Ether 3
-exhibition_dates: 3 October to 6 December 2026 · ArtScience Museum
+exhibition_title: In the Ether
+exhibition_intro: The Rise of Sanctuary Technologies
+exhibition_dates: ArtScience Museum · 3 October–6 December 2026
 exhibition_link: https://www.marinabaysands.com/museum/plan-your-visit.html
-exhibition_link_label: Getting there
+exhibition_link_label: Directions
 exhibition_details_link: https://www.marinabaysands.com/museum/programmes/in-the-ether.html
-exhibition_details_label: Exhibition details
-exhibition_carousel_title: Explore the exhibition carousel
-exhibition_all_label: All exhibits
-exhibition_areas:
-  - label: Open Chip Lab
-    text: From circuit to silicon.
-    href: "/ite3/#lab"
-    image: exhibits/binary.webp
-  - label: d/acc
-    text: Pro-human technological acceleration.
-    href: "/ite3/#dacc"
-    image: exhibits/critter.webp
+exhibition_details_label: Museum info
+exhibition_carousel_title: In the Ether exhibition highlights
 
 about_eyebrow: About
 about_title: Making chips together
@@ -45,19 +55,4 @@ audiences:
     text: People who can share experience, tools and manufacturing knowledge.
   - name: Government
     text: People who can help grow access, skills and opportunities.
-# The closing "Get involved" links. Remove the list to hide the block.
-join_title: Get involved
-join:
-  - label: Come to a workshop
-    text: Design a chip on your laptop at ArtScience Museum.
-    href: "#events"
-  - label: Explore the exhibition
-    text: In the Ether 3 is open until 6 December 2026.
-    href: "#exhibition"
-  - label: Follow on Telegram
-    text: Get Open Silicon SG announcements and workshop updates.
-    href: https://t.me/opensiliconsg
-  - label: Help build this site
-    text: The site is open source. Suggest a change on GitHub.
-    href: https://github.com/Fishbiscuit/open-silicon-sg
 ---
