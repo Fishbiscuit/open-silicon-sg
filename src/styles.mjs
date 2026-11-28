@@ -40,7 +40,7 @@ code{font:.88em var(--mono)}
 @media (scripting:none),(prefers-reduced-motion:reduce){.hero-emphasis,.hero-emphasis.seen{animation:none;background-size:100% 100%}}
 .lede{font-size:clamp(17px,1.45vw,20px);line-height:1.5;max-width:68ch;color:var(--text);margin:0 auto;text-wrap:balance}
 .hero-note{font:12px/1.4 var(--mono);color:var(--muted);margin-top:28px;letter-spacing:.04em}
-/* The stage, caption and controls fit one screen: about 232px goes to the header, caption and controls, and 1.40625 is the stage's 900/640 shape. */
+/* Leave space for the scene and playback controls when sizing the 900/640 stage. */
 .stage-wrap{min-width:0;width:100%;max-width:960px;max-width:clamp(480px,(100vh - 232px) * 1.40625,960px);max-width:clamp(480px,(100svh - 232px) * 1.40625,960px);margin:0 auto}
 /* The subject stands on a pool a shade darker than the page, so white parts read against it. */
 .stage{position:relative;aspect-ratio:900/640;width:100%;background:radial-gradient(62% 60% at 52% 56%,var(--stage-pool,var(--stage-glow)),transparent 76%);overflow:hidden}
@@ -92,13 +92,11 @@ code{font:.88em var(--mono)}
 [data-corner="readout"]{bottom:0;right:0}
 .caption{min-height:4.9em;margin:16px 0 0;font-size:clamp(15px,1.25vw,18px);line-height:1.5;color:var(--text-strong);max-width:62ch;opacity:0;transform:translateY(6px);transition:opacity .45s var(--ease),transform .45s var(--ease)}
 .caption.on{opacity:1;transform:none}
-.controls{display:flex;justify-content:space-between;align-items:center;gap:12px 20px;flex-wrap:wrap;margin-top:6px}
-.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
 .chip{position:relative;background:transparent;border:1px solid var(--rule);min-height:44px;flex:none;padding:8px 14px 10px;font-size:13px;color:var(--muted);cursor:pointer;overflow:hidden}
 .chip i{position:absolute;left:0;bottom:0;height:2px;width:calc(var(--p,0) * 100%);background:var(--accent)}
 .chip[aria-current]{color:var(--text-strong);border-color:var(--rule-strong)}
 .chip:hover{color:var(--text-strong)}
-.buttons{display:flex;gap:6px}
 .btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;text-decoration:none;padding:8px 14px;border:1px solid var(--rule);background:transparent;font-size:13px;cursor:pointer;color:var(--text)}
 .btn svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round}
 .btn:hover{border-color:var(--rule-strong)}
@@ -182,7 +180,11 @@ code{font:.88em var(--mono)}
 .scrub::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;margin-top:-7px;border-radius:50%;background:var(--accent);border:3px solid var(--bg);box-shadow:0 0 0 1px var(--accent)}
 .scrub::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:var(--accent);border:3px solid var(--bg)}
 .scrub:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
-.scrub+.caption{margin-top:6px}
+.playback{display:grid;gap:4px;margin-top:4px}
+.playback .scrub{margin:0;min-width:0}
+.playback-actions{display:flex;justify-content:flex-end;gap:8px}
+.playback-actions .btn{min-width:94px;justify-content:center;padding-inline:10px;border-color:transparent}
+.playback-actions .btn:hover{color:var(--accent)}
 /* circuits you can change */
 .bit.tap{cursor:pointer}
 .bit-hit{fill:transparent}
@@ -321,7 +323,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   .aud-hub{width:64px;height:64px}
   .aud-hub .mark{width:64px;height:64px}
 }
-@media (max-width:520px){.end-name .sub{display:none}.site-head{position:static}.head-row{gap:0 10px;min-height:52px}.wordmark{font-size:15px;gap:8px}.wordmark .mark{width:34px;height:34px}.site-head .wordmark b{display:none}.schemes button{padding:4px 7px;font-size:11px}[id]{scroll-margin-top:12px}.chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;max-width:100%}.chips .chip{flex:1 1 auto;padding:8px 8px 10px;font-size:12px}.controls{align-items:stretch}.buttons{margin-left:auto}}
+@media (max-width:520px){.end-name .sub{display:none}.site-head{position:static}.head-row{gap:0 10px;min-height:52px}.wordmark{font-size:15px;gap:8px}.wordmark .mark{width:34px;height:34px}.site-head .wordmark b{display:none}.schemes button{padding:4px 7px;font-size:11px}[id]{scroll-margin-top:12px}.chips .chip{flex:1 1 auto;padding:8px 8px 10px;font-size:12px}}
 /* proposal */
 .guide{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);background:var(--bg-raised)}
 .guide-inner{max-width:1200px;margin:0 auto;padding-block:26px;display:grid;grid-template-columns:200px minmax(0,1fr);gap:12px 32px;align-items:start}
@@ -381,5 +383,8 @@ td:first-child{color:var(--text-strong);white-space:nowrap}
   .ev-kind{grid-column:2;grid-row:1;align-self:start}
   .ev-main{grid-column:1/-1;grid-row:2}
 }
-@media (max-width:520px){.schemes button{padding:4px 8px;font-size:11px}.corners{inset:10px 10px;font-size:10px}[data-corner="readout"]{display:none}.caption{min-height:7.6em}.map-row,.swatches{grid-template-columns:1fr}}
+@media (max-width:640px){.caption{min-height:6em}}
+@media (max-width:520px){.schemes button{padding:4px 8px;font-size:11px}.corners{inset:10px 10px;font-size:10px}[data-corner="readout"]{display:none}.map-row,.swatches{grid-template-columns:1fr}}
+@media (max-width:450px){.caption{min-height:7.5em}}
+@media (max-width:370px){.chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.caption{min-height:9em}}
 `;

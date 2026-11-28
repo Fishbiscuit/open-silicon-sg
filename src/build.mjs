@@ -194,6 +194,10 @@ function heroSection(home, hero, figs, site, events = []) {
       ${actions ? `<div class="hero-actions">${actions}</div>` : ""}
     </div>
     <div class="stage-wrap">
+      <div class="chips" role="group" aria-label="Jump to an object">
+        ${figs.map(({ o }, i) => `<button type="button" class="chip" data-jump="${i}"><span>${esc(o.label)}</span><i></i></button>`).join("")}
+        ${hero.open_label ? `<button type="button" class="chip" data-jump="open"><span>${esc(hero.open_label)}</span><i></i></button>` : ""}
+      </div>
       <div class="stage" data-atmo="46">
         <div class="keylight" aria-hidden="true"></div>
         ${layers.join("\n")}
@@ -205,14 +209,10 @@ function heroSection(home, hero, figs, site, events = []) {
           ${hero.flip_hint ? `<span data-corner="hint" data-flip-hint>${esc(hero.flip_hint)}</span>` : ""}
         </div>
       </div>
-      ${hero.scrub_label ? `<input class="scrub" type="range" min="0" max="1000" step="1" value="0" aria-label="${esc(hero.scrub_label)}" data-scrub>` : ""}
       <p class="caption" aria-hidden="true"></p>
-      <div class="controls">
-        <div class="chips" role="group" aria-label="Jump to an object">
-          ${figs.map(({ o }, i) => `<button type="button" class="chip" data-jump="${i}"><span>${esc(o.label)}</span><i></i></button>`).join("")}
-          ${hero.open_label ? `<button type="button" class="chip" data-jump="open"><span>${esc(hero.open_label)}</span><i></i></button>` : ""}
-        </div>
-        <div class="buttons">
+      <div class="playback">
+        ${hero.scrub_label ? `<input class="scrub" type="range" min="0" max="1000" step="1" value="0" aria-label="${esc(hero.scrub_label)}" data-scrub>` : ""}
+        <div class="playback-actions">
           <button type="button" class="btn" data-pause aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3v10M11 3v10"/></svg><span>Pause</span></button>
           <button type="button" class="btn" data-replay><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.2 8a4.8 4.8 0 1 0 1.4-3.4M3 2.6v2.6h2.6"/></svg><span>Replay</span></button>
         </div>

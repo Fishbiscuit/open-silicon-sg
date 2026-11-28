@@ -505,17 +505,14 @@ export function fabScene({ W = 1200, H = 560, copy, site, checkImage = "", inlin
 .fab-corners{position:absolute;inset:14px 16px;pointer-events:none;font:11px/1 var(--mono);letter-spacing:.06em;color:var(--muted)}
 .fab-corners>span{position:absolute;white-space:nowrap}
 .fab-corners [data-fab-fig]{display:none}
-.fab-cap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 18px;align-items:baseline;min-height:5.4em;margin:18px 0 8px;max-width:78ch}
+.fab-cap{display:grid;grid-template-columns:2ch minmax(0,1fr);gap:4px 18px;align-content:start;align-items:baseline;min-height:5.6em;margin:16px 0 0;max-width:78ch}
 .fab-cap b{font:500 13px/1 var(--mono);color:var(--warm);letter-spacing:.06em}
 .fab-cap strong{font-family:var(--display);font-weight:500;font-size:22px;color:var(--white)}
 .fab-cap p{grid-column:2;margin:0;color:var(--text-strong);font-size:clamp(15px,1.2vw,17px)}
-.fab-controls{display:flex;align-items:center;gap:8px;margin-top:12px}
-.fab-controls .scrub{flex:1;min-width:0;margin:0 12px 0 0}
-.fab-controls .btn{border-color:transparent;padding-inline:10px;white-space:nowrap}
-.fab-controls .btn:hover{color:var(--accent)}
 @media (max-width:860px){.fab{padding-block:56px}.fab-head{grid-template-columns:1fr;align-items:start;margin-bottom:26px}}
-@media (max-width:440px){.fab-controls{flex-wrap:wrap;justify-content:flex-end}.fab-controls .scrub{flex-basis:100%;margin:0}}
 @media (max-width:640px){.fab-stage{aspect-ratio:4/3}.fab-corners>span:not(:first-child){display:none}}
+@media (max-width:450px){.fab-cap{min-height:7.1em}}
+@media (max-width:345px){.fab-cap{min-height:8.6em}}
 `;
 
   const html = `
@@ -534,10 +531,12 @@ export function fabScene({ W = 1200, H = 560, copy, site, checkImage = "", inlin
     </div>
     <div class="fab-cap"><b data-fab-n>01</b><strong data-fab-name>${esc(STATIONS[0].name)}</strong><p data-fab-fact>${esc(STATIONS[0].fact)}</p></div>
     ${checkFigure(copy, checkImage)}
-    <div class="fab-controls">
+    <div class="playback">
       ${copy.scrub_label ? `<input class="scrub" data-fab-scrub type="range" min="0" max="1000" value="0" aria-label="${esc(copy.scrub_label)}">` : ""}
-      <button type="button" class="btn" data-fab-pause aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3v10M11 3v10"/></svg><span>Pause</span></button>
-      <button type="button" class="btn" data-fab-replay><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.2 8a4.8 4.8 0 1 0 1.4-3.4M3 2.6v2.6h2.6"/></svg><span>Replay</span></button>
+      <div class="playback-actions">
+        <button type="button" class="btn" data-fab-pause aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3v10M11 3v10"/></svg><span>Pause</span></button>
+        <button type="button" class="btn" data-fab-replay><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.2 8a4.8 4.8 0 1 0 1.4-3.4M3 2.6v2.6h2.6"/></svg><span>Replay</span></button>
+      </div>
     </div>
   </div>
   <script type="application/json" id="fab-data">${JSON.stringify({ W, H, anchors, xs: XS, over, close, lead, steps: STEPS, stations: STATIONS, closing: copy.closing, closingLabel: copy.closing_label, closingTitle: copy.closing_title }).replace(/</g, "\\u003c")}</script>
