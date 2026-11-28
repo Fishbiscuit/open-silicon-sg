@@ -45,8 +45,7 @@ audiences:
     text: People who can share experience, tools and manufacturing knowledge.
   - name: Government
     text: People who can help grow access, skills and opportunities.
-# The closing "Get involved" links. Each points to something already on the
-# page or in the repository. Remove the list to hide the block.
+# The closing "Get involved" links. Remove the list to hide the block.
 join_title: Get involved
 join:
   - label: Come to a workshop
@@ -55,6 +54,9 @@ join:
   - label: Explore the exhibition
     text: In the Ether 3 is open until 6 December 2026.
     href: "#exhibition"
+  - label: Follow on Telegram
+    text: Get Open Silicon SG announcements and workshop updates.
+    href: https://t.me/opensiliconsg
   - label: Help build this site
     text: The site is open source. Suggest a change on GitHub.
     href: https://github.com/Fishbiscuit/open-silicon-sg

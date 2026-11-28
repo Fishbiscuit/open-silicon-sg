@@ -296,7 +296,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .dot-tl,.dot-bl{left:calc(50% - 100px)}.dot-tr,.dot-br{left:calc(50% + 100px)}
 .aud-hub{position:absolute;z-index:1;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:96px;height:96px;background:var(--bg)}
 .join-title{font-family:var(--display);font-weight:500;font-size:22px;color:var(--text-strong);margin:48px 0 14px}
-.join{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.join{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
 .join a,.join div{display:block;height:100%;border:1px solid var(--rule);padding:16px;text-decoration:none;color:var(--text);background:var(--surface)}
 .join a:hover{border-color:var(--accent)}
 .join h4{margin:0 0 6px;font-size:16px;font-weight:500;color:var(--text-strong)}
