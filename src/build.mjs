@@ -142,8 +142,18 @@ const wordmark = (site, size) => `<a class="wordmark" href="#top" aria-label="${
 const schemeSwitch = () => `<button type="button" class="schemes" data-current="" aria-label="Colour scheme: Auto. Switch to light mode" title="Colour scheme: Auto"><svg data-scheme-icon="" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg><svg data-scheme-icon="paper" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4m0-14.2-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg><svg data-scheme-icon="imagery" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15.5A8.5 8.5 0 0 1 8.5 4 8.5 8.5 0 1 0 20 15.5Z"/></svg></button>`;
 
 function siteHeader(site) {
+  const icons = {
+    "#events": '<rect x="3.5" y="5.5" width="17" height="15" rx="2"/><path d="M7.5 3.5v4m9-4v4m-13 3h17m-12 5h2m3 0h2"/>',
+    "#exhibition": '<path d="M3.5 8.5 12 4l8.5 4.5v2h-17zm2.5 2v7m4-7v7m4-7v7m4-7v7M4 17.5h16m-17 3h18"/>',
+    "#about": '<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5m0-8h.01"/>',
+  };
+  const links = site.nav.map(({ href, label }) => {
+    const icon = icons[href];
+    if (!icon) return `<a href="${esc(href)}">${esc(label)}</a>`;
+    return `<a class="site-nav-icon" href="${esc(href)}" aria-label="${esc(label)}" title="${esc(label)}"><svg viewBox="0 0 24 24" aria-hidden="true">${icon}</svg></a>`;
+  }).join("");
   return `<header class="site-head gutter" id="top">
-  <div class="head-row">${wordmark(site)}<nav class="site-nav" aria-label="Sections">${site.nav.map((n) => `<a href="${esc(n.href)}">${esc(n.label)}</a>`).join("")}</nav></div>
+  <div class="head-row">${wordmark(site)}<nav class="site-nav" aria-label="Sections">${links}</nav></div>
 </header>`;
 }
 
