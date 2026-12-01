@@ -16,3 +16,5 @@ source: https://opensilicon.sg/showcase/
 ---
 
 [View the public programme](https://opensilicon.sg/showcase/)
+
+[Read about the planned Kami demo](https://opensilicon.sg/showcase/#local-ai)

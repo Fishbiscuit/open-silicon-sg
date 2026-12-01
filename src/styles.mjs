@@ -249,6 +249,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .ev-actions .btn{border-radius:4px;font-weight:600}
 .ev-actions .btn:hover{text-decoration:underline}
 .ev-actions + .ev-body{margin-top:8px}
+.ev-body p > a:only-child{display:inline-flex;align-items:center;min-height:44px}
 .block.exhibition-featured{padding-block:clamp(32px,5vw,64px)}
 .exhibition-featured .s-head{gap:8px 28px;margin-bottom:18px}
 .exhibition-featured .s-intro .s-meta{margin-top:4px}
