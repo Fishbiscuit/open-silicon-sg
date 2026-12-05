@@ -45,3 +45,10 @@ for (const name of ['favicon.svg', 'apple-touch-icon.png']) {
 mkdirSync('public/tinytapeout-TA', { recursive: true });
 cpSync('out/tinytapeout-TA/index.html', 'public/tinytapeout-TA/index.html');
 cpSync('out/tinytapeout-TA/screenshots', 'public/tinytapeout-TA/screenshots', { recursive: true });
+
+// Make Your Own Chip workshop: slides and participant guide, and the instructor notes that drive the slides.
+for (const name of ['chipdesign', 'chipdesign-instructor']) {
+  const dir = join(process.env.RELEASE_ASSET_ROOT, 'workshops', name);
+  if (!existsSync(join(dir, 'index.html'))) throw new Error(`Pinned workshop pages are missing: workshops/${name}`);
+  cpSync(dir, join('public', 'workshops', name), { recursive: true });
+}

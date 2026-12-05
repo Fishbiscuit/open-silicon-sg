@@ -4,7 +4,7 @@ import { existsSync, mkdtempSync, readFileSync, readdirSync, writeFileSync } fro
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 
-const PIN = '1d77ef29a1fe41fa927b54067d439edb4990b95b';
+const PIN = '5850915a7482fda1f7e3d47bc3bcaf011ff5d3c5';
 let bundle = process.env.LOCAL_RELEASE_ASSETS;
 if (!bundle) {
   if (!process.env.RELEASE_ASSET_SSH_KEY) throw new Error('Production assets unavailable: RELEASE_ASSET_SSH_KEY is required');
@@ -24,7 +24,7 @@ bundle = resolve(bundle);
 const actual = execFileSync('git', ['-C', bundle, 'rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
 if (actual !== PIN) throw new Error('Production asset bundle does not match the pinned revision');
 if (execFileSync('git', ['-C', bundle, 'status', '--porcelain'], { encoding: 'utf8' }).trim()) throw new Error('Production asset bundle has uncommitted changes');
-for (const path of ['assets/ABC-Areal.woff2', 'assets/exhibits/binary.webp', 'assets/exhibits/critter.webp', 'ite3/index.html', 'ite3/aerolamp/index.html']) {
+for (const path of ['assets/ABC-Areal.woff2', 'assets/exhibits/binary.webp', 'assets/exhibits/critter.webp', 'ite3/index.html', 'ite3/aerolamp/index.html', 'workshops/chipdesign/index.html', 'workshops/chipdesign-instructor/index.html']) {
   if (!existsSync(join(bundle, path))) throw new Error(`Production asset is missing: ${path}`);
 }
 const contentFiles = ['content/home.md', ...readdirSync('content/exhibits').filter(x => x.endsWith('.md')).map(x => `content/exhibits/${x}`)];
