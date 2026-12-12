@@ -4,6 +4,6 @@ kind: milestone
 start: 2026-12-07
 confirmed: true
 with: [Tiny Tapeout]
-summary: Submit your workshop design to Tiny Tapeout.
+summary: Tiny Tapeout set this deadline for the museum workshop designs.
 public: true
 ---

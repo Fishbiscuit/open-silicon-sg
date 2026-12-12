@@ -33,3 +33,8 @@ test('opening excludes hidden time and does not resume offscreen',()=>{
   p.c.visible=false;p.c.document.hidden=false;p.c.run();assert.equal(p.frames.size,0);
   p.c.visible=true;p.c.run();p.frame(10000);assert.equal(p.c.t,.1);p.frame(10100);assert.equal(p.c.t,.2);
 });
+
+test('waiting for the opening caption does not keep a frame loop running',()=>{
+  const p=clock();p.c.waiting=true;p.c.run();assert.equal(p.frames.size,0);
+  p.c.waiting=false;p.c.run();assert.equal(p.frames.size,1);
+});

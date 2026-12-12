@@ -5,17 +5,31 @@ wordmark_suffix: SG
 mark_symbol: Si
 mark_label: SG
 title: Open Silicon SG
-social_description: We bring people together in Singapore to design chips with open tools and work towards making them.
+social_description: Explore the chips inside everyday objects, try a circuit design exercise and find open chip workshops in Singapore.
 social_image_alt: Open Silicon Singapore. Anyone should be able to make a chip. The SG Si tile appears beside the headline.
 github: https://github.com/Fishbiscuit/open-silicon-sg
 footer_support_label: Supported by
 nav:
-  - label: Events
-    href: "#events"
-  - label: Exhibition
-    href: "#exhibition"
+  - label: Learn
+    href: /learn/
+  - label: Explore
+    href: /explore/
+  - label: Workshops
+    href: /workshops/
+  - label: Community
+    href: /community/
   - label: About
-    href: "#about"
+    href: /about/
+skip_label: Skip to content
+footer_links:
+  - label: Chip gallery
+    href: /chips/
+  - label: Events
+    href: /#events
+  - label: Exhibition
+    href: /ite3/
+  - label: Workshop report
+    href: /workshops/report/
 credits_label: Sources and notes
 credits: >
   Drawings made with Anatomy (MIT). The transistor cells follow the open

@@ -7,6 +7,6 @@ time: 13:00–17:00
 venue: ArtScience Museum · Level 4
 signup: https://marinabaysands.jotform.com/262929329001961
 source: https://marinabaysands.jotform.com/262929329001961
-summary: Design a chip on your laptop and test how it works.
+summary: A hands-on workshop in designing and testing a digital circuit on a laptop.
 public: true
 ---

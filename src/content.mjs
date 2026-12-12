@@ -100,7 +100,7 @@ export function readDoc(file) {
 
 // ------------------------------------------------------------ schemas
 // A schema maps field → "type" or "type?" (optional). Types: string, text,
-// number, boolean, date (YYYY-MM-DD), url, list, map, any, or "a|b|c" enums.
+// number, boolean, date (YYYY-MM-DD), url, route (site path or URL), list, map, any, or "a|b|c" enums.
 export function check(doc, schema) {
   const errs = [];
   for (const [field, spec] of Object.entries(schema)) {
@@ -116,6 +116,7 @@ export function check(doc, schema) {
     else if (type === "number") { if (typeof v !== "number") bad("should be a number"); }
     else if (type === "boolean") { if (typeof v !== "boolean") bad("should be true or false"); }
     else if (type === "date") { if (!/^\d{4}-\d{2}-\d{2}$/.test(String(v)) || isNaN(Date.parse(v))) bad("should be a date like 2026-11-23"); }
+    else if (type === "route") { if (!/^(?:https?:\/\/|\/(?![\/\\]))/.test(String(v))) bad("should be a site path or a web address"); }
     else if (type === "url") { if (!/^https?:\/\//.test(String(v))) bad("should start with https://"); }
     else if (type === "list") { if (!Array.isArray(v)) bad("should be a list"); }
     else if (type === "map") { if (typeof v !== "object" || Array.isArray(v)) bad("should be a set of key: value lines"); }
@@ -144,7 +145,7 @@ export function inline(text) {
     .replace(/`([^`]+)`/g, "<code>$1</code>")
     .replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>")
     .replace(/\*([^*]+)\*/g, "<i>$1</i>")
-    .replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+|#[\w-]+)\)/g, (_, t, u) => `<a href="${u}"${u.startsWith("http") ? ' target="_blank" rel="noopener"' : ""}>${t}</a>`)
+    .replace(/\[([^\]]+)\]\((https?:\/\/[^)\s"]+|\/(?![\/\\])[^)\s"]*|#[\w-]+)\)/g, (_, t, u) => `<a href="${u}"${u.startsWith("http") ? ' target="_blank" rel="noopener"' : ""}>${t}</a>`)
     .replace(/ -- /g, " – ");
 }
 

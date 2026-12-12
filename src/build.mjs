@@ -10,8 +10,10 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { k, THEME_CSS, esc, r2, emphasise } from "./lib.mjs";
 import { schemeCss, SCHEMES } from "../design/schemes.mjs";
+import { siteHeader, siteFooter, shellCss } from "./shell.mjs";
 import { PAGE_CSS } from "./styles.mjs";
 import { readDoc, check, collection, markdown, inline, ContentError } from "./content.mjs";
+import { prepareProgramme, programmePath, renderProgramme } from "./programme.mjs";
 import { cardScene } from "./figures/card.mjs";
 import { cookerScene } from "./figures/cooker.mjs";
 import { phoneScene } from "./figures/phone.mjs";
@@ -38,18 +40,18 @@ const TODAY = process.env.BUILD_DATE ?? new Date().toLocaleDateString("en-CA", {
 // "?" marks an optional field. Keep these short: a field becomes required
 // only when the page cannot be drawn without it.
 const S = {
-  site: { name: "string", wordmark: "string", wordmark_suffix: "string?", mark_symbol: "string?", mark_label: "string?", title: "string", social_description: "text?", social_image_alt: "text?", nav: "list", footer: "text?", footer_support_label: "string?", github: "url?", credits: "text", credits_label: "string?" },
+  site: { name: "string", wordmark: "string", wordmark_suffix: "string?", mark_symbol: "string?", mark_label: "string?", title: "string", social_description: "text?", social_image_alt: "text?", nav: "list", skip_label: "string?", footer_links: "list?", footer: "text?", footer_support_label: "string?", github: "url?", credits: "text", credits_label: "string?" },
   home: {
     hero_eyebrow: "string", hero_title: "string", hero_emphasis: "string?", hero_lede: "text", hero_actions: "list?", hero_next_label: "string?", hero_next_all: "string?", join_title: "string?", join: "list?",
     events_eyebrow: "string?", events_title: "string", events_emphasis: "string?", events_intro: "text?", events_support_label: "string?",
-    exhibition_title: "string", exhibition_intro: "text?", exhibition_dates: "string?", exhibition_link: "url?", exhibition_link_label: "string?", exhibition_details_link: "url?", exhibition_details_label: "string?", exhibition_carousel_title: "string?", exhibition_all_label: "string?",
-    about_eyebrow: "string?", about_title: "string", about_emphasis: "string?", about_text: "text", audiences: "list?",
+    exhibition_title: "string", exhibition_intro: "text?", exhibition_dates: "string?", exhibition_link: "url?", exhibition_link_label: "string?", exhibition_details_link: "route?", exhibition_details_label: "string?", exhibition_carousel_title: "string?", exhibition_all_label: "string?",
+    hubs: "map?", about_eyebrow: "string?", about_title: "string", about_emphasis: "string?", about_text: "text", audiences: "list?",
   },
   hero: { readout: "string?", scrub_label: "string?", flip_hint: "string?", open_title: "string?", open_label: "string?", open: "text?", open_layers: "list?", floorplan_labels: "map?", crystal_title: "string?", crystal: "text?", finale_title: "string", finale: "text", end_line: "string?", summary: "text", objects: "list" },
   fab: { eyebrow: "string", title: "string", title_emphasis: "string?", intro: "text", lead_note: "string?", scrub_label: "string?", readout: "string?", closing_label: "string", closing_title: "string", closing: "text", stations: "list", check_image: "string?", check_title: "string?", check_text: "text?", check_slider: "string?", check_overlay_label: "string?", check_photo_label: "string?", check_plan_label: "string?", check_credit: "string?", check_parts: "list?" },
   proposal: { doc_label: "string", doc_date: "string", guide_title: "string", guide: "list", eyebrow: "string", title: "string", sub: "text", footer: "text" },
   section: { n: "string", id: "string", title: "string", claims: "list?", sitemap: "map?", timeline: "list?" },
-  event: { title: "string", kind: "workshop|talk|symposium|showcase|milestone", start: "date", end: "date?", confirmed: "boolean", window: "string?", time: "string?", venue: "string?", with: "list?", audience: "list?", level: "beginner|intermediate|advanced|all?", signup: "url?", signup_links: "list?", summary: "text", public: "boolean?", source: "string?" },
+  event: { title: "string", kind: "workshop|talk|symposium|showcase|milestone", start: "date", end: "date?", confirmed: "boolean", window: "string?", time: "string?", venue: "string?", with: "list?", audience: "list?", level: "beginner|intermediate|advanced|all?", signup: "url?", signup_links: "list?", programme: "map?", summary: "text", public: "boolean?", source: "string?" },
   exhibit: { title: "string", makers: "list", kind: "chip|device|material", invitation: "string?", summary: "text", companion: "url?", source_link: "url?", image: "string?", image_alt: "string?", image_credit: "string?", image_fit: "contain|cover?", public: "boolean?", source: "string?" },
   chip: { title: "string", makers: "list", summary: "text", shuttle: "string", process: "string?", tiles: "number?", status: "designed|submitted|made|tested", source: "url?", workshop: "string?", public: "boolean?" },
   partner: { name: "string", group: "enthusiasts|academia|government|industry|funder|host", role: "text", url: "url?", public: "boolean?" },
@@ -67,7 +69,19 @@ function load() {
   });
   const fab = check(readDoc(CONTENT("fab.md")), S.fab).data;
   fab.stations.forEach((st, i) => { if (!st.name || !st.fact) throw new ContentError(`content/fab.md, step ${i + 1}: needs name and fact`); });
-  const events = collection(CONTENT("events"), S.event).filter((d) => d.data.public !== false);
+  const events = collection(CONTENT("events"), S.event)
+    .filter(({ data }) => data.programme ? data.public === true : data.public !== false)
+    .map(event => event.data.programme ? prepareProgramme(event, TODAY) : event);
+  const programmes = events.filter(event => event.data.programme);
+  if (programmes.length > 1) throw new ContentError("Only one public programme can own /showcase/.");
+  const programme = programmes[0];
+  if (programme?.data.programme.exhibition_link) {
+    home.exhibition_details_link = programmePath;
+    home.exhibition_details_label = programme.data.programme.exhibition_link;
+  }
+  const showcase = programme && externalHomeAssets
+    ? renderProgramme(readFileSync(join(process.env.RELEASE_ASSET_ROOT, "showcase/index.html"), "utf8"), programme)
+    : "";
   events.forEach((e) => {
     if (e.data.end && e.data.end < e.data.start) throw new ContentError(`${e.file}: "end" is before "start"`);
     if (!e.data.confirmed && !e.data.window) throw new ContentError(`${e.file}: unconfirmed events need a "window", such as "Late November 2026"`);
@@ -76,7 +90,7 @@ function load() {
   const exhibits = collection(CONTENT("exhibits"), S.exhibit).filter((d) => d.data.public !== false);
   const chips = collection(CONTENT("chips"), S.chip).filter((d) => d.data.public === true);
   const partners = collection(CONTENT("partners"), S.partner).filter((d) => d.data.public === true);
-  return { site, home, hero, fab, events, exhibits, chips, partners };
+  return { site, home, hero, fab, events, exhibits, chips, partners, showcase };
 }
 
 // ------------------------------------------------------------------ figures
@@ -138,24 +152,7 @@ function buildFigures(hero) {
 }
 
 // ------------------------------------------------------------------ sections
-const wordmark = (site, size) => `<a class="wordmark" href="#top" aria-label="${esc(site.name)}">${markSvg(site, size)}<span>${esc(site.wordmark)}${site.wordmark_suffix ? ` <b>${esc(site.wordmark_suffix)}</b>` : ""}</span></a>`;
 const schemeSwitch = () => `<button type="button" class="schemes" data-current="" aria-label="Colour scheme: Auto. Switch to light mode" title="Colour scheme: Auto"><svg data-scheme-icon="" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg><svg data-scheme-icon="paper" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4m0-14.2-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg><svg data-scheme-icon="imagery" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15.5A8.5 8.5 0 0 1 8.5 4 8.5 8.5 0 1 0 20 15.5Z"/></svg></button>`;
-
-function siteHeader(site) {
-  const icons = {
-    "#events": '<rect x="3.5" y="5.5" width="17" height="15" rx="2"/><path d="M7.5 3.5v4m9-4v4m-13 3h17m-12 5h2m3 0h2"/>',
-    "#exhibition": '<path d="M3.5 8.5 12 4l8.5 4.5v2h-17zm2.5 2v7m4-7v7m4-7v7m4-7v7M4 17.5h16m-17 3h18"/>',
-    "#about": '<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5m0-8h.01"/>',
-  };
-  const links = site.nav.map(({ href, label }) => {
-    const icon = icons[href];
-    if (!icon) return `<a href="${esc(href)}">${esc(label)}</a>`;
-    return `<a class="site-nav-icon" href="${esc(href)}" aria-label="${esc(label)}" title="${esc(label)}"><svg viewBox="0 0 24 24" aria-hidden="true">${icon}</svg></a>`;
-  }).join("");
-  return `<header class="site-head gutter" id="top">
-  <div class="head-row">${wordmark(site)}<nav class="site-nav" aria-label="Sections">${links}</nav></div>
-</header>`;
-}
 
 // The next session people can sign up for, from content/events.
 function nextSignup(events) {
@@ -192,23 +189,24 @@ function heroSection(home, hero, figs, site, events = []) {
   const end = endScene({ site, hero });
   layers.push(layer("end", 'data-layer="end"', { ...end, id: "end" }));
   const data = JSON.stringify({ beats, open: open.data, openCopy: hero.open ?? "", openTitle: hero.open_title ?? "", end: end.data, crystal: hero.crystal ?? "", crystalTitle: hero.crystal_title ?? "", finale: hero.finale, finaleTitle: hero.finale_title }).replace(/</g, "\\u003c");
-  const actions = (home.hero_actions ?? []).map((a, i) => `<a class="btn${i ? "" : " prime"}" href="${esc(a.href)}">${esc(a.label)}</a>`).join("");
+  const actions = (home.hero_actions ?? []).map((a, i) => `<a class="btn${i ? "" : " prime"}" href="${esc(a.href)}">${esc(a.label)}${i ? "" : '<span aria-hidden="true">→</span>'}</a>`).join("");
   const headline = emphasise(home.hero_title, home.hero_emphasis);
   return `
 <section class="hero iso" data-hero id="study" aria-labelledby="hero-title">
   <div class="hero-grid">
     <div class="hero-copy">
+      <p class="eyebrow">${esc(home.hero_eyebrow)}</p>
       <h1 id="hero-title">${headline}</h1>
       <p class="lede">${inline(home.hero_lede)}</p>
       ${heroNext(home, events)}
       ${actions ? `<div class="hero-actions">${actions}</div>` : ""}
     </div>
-    <div class="stage-wrap">
+    <div class="stage-wrap" data-unplayed>
       <div class="chips" role="group" aria-label="Jump to an object">
         ${figs.map(({ o }, i) => `<button type="button" class="chip" data-jump="${i}"><span>${esc(o.label)}</span><i></i></button>`).join("")}
         ${hero.open_label ? `<button type="button" class="chip" data-jump="open"><span>${esc(hero.open_label)}</span><i></i></button>` : ""}
       </div>
-      <div class="stage" data-atmo="46">
+      <div class="stage paused" data-atmo="46">
         <div class="keylight" aria-hidden="true"></div>
         ${layers.join("\n")}
         <canvas class="motes" aria-hidden="true"></canvas><div class="vignette" aria-hidden="true"></div><div class="grain" aria-hidden="true"></div>
@@ -219,7 +217,7 @@ function heroSection(home, hero, figs, site, events = []) {
           ${hero.flip_hint ? `<span data-corner="hint" data-flip-hint>${esc(hero.flip_hint)}</span>` : ""}
         </div>
       </div>
-      <p class="caption" aria-hidden="true"></p>
+      <p class="caption" aria-hidden="true">${esc(figs[0].o.object)}</p>
       <div class="playback">
         ${hero.scrub_label ? `<input class="scrub" type="range" min="0" max="1000" step="1" value="0" aria-label="${esc(hero.scrub_label)}" data-scrub>` : ""}
         <div class="playback-actions">
@@ -239,21 +237,23 @@ const day = (iso) => { const [y, m, d] = iso.split("-").map(Number); return { y,
 function when(e) {
   if (!e.confirmed) return `<span class="ev-when"><span class="ev-tbc">${esc(e.window)}</span><small>Dates to be confirmed</small></span>`;
   const a = day(e.start);
-  if (!e.end || e.end === e.start) return `<span class="ev-when">${a.text}${e.time ? `<small>${esc(e.time)}</small>` : ""}</span>`;
+  const times = (e.time || "").split("\n").filter(Boolean).map(t => `<small>${esc(t)}</small>`).join("");
+  if (!e.end || e.end === e.start) return `<span class="ev-when">${a.text}${times}</span>`;
   const b = day(e.end);
   const range = a.y === b.y ? (a.m === b.m ? `${a.d}–${b.text}` : `${a.d} ${MONTHS[a.m - 1]} – ${b.text}`) : `${a.text} – ${b.text}`;
-  return `<span class="ev-when">${range}${e.time ? `<small>${esc(e.time)}</small>` : ""}</span>`;
+  return `<span class="ev-when">${range}${times}</span>`;
 }
 const sectionHead = (id, eyebrow, title, intro, extra = "", emphasis = "") => `<div class="s-head"><div>${eyebrow ? `<p class="eyebrow">${esc(eyebrow)}</p>` : ""}<h2 id="${id}">${emphasise(title, emphasis)}</h2></div><div class="s-intro">${intro ? `<p>${inline(intro)}</p>` : ""}${extra}</div></div>`;
 
 // Repeat sessions (same title, place, time, summary and sign-up, one day each)
 // share one card that lists their dates. Anything else keeps its own card.
 const lastDay = (e) => e.data.end ?? e.data.start;
+const isUpcoming = (e) => lastDay(e) >= TODAY;
 function sessions(events) {
   const out = [], byKey = new Map();
   for (const e of events) {
     const d = e.data;
-    const single = d.confirmed && (!d.end || d.end === d.start) && !e.body?.trim();
+    const single = d.confirmed && !d.programme && (!d.end || d.end === d.start) && !e.body?.trim();
     const key = single ? JSON.stringify([d.title, d.kind, d.summary, d.venue ?? "", d.time ?? "", d.signup ?? "", d.signup_links ?? [], d.with ?? [], d.level ?? ""]) : null;
     if (key && byKey.has(key)) { byKey.get(key).dates.push(d.start); continue; }
     const s = { ...e, dates: [d.start] };
@@ -269,7 +269,7 @@ function sessionWhen(e, dates) {
   return `<span class="ev-when"><span class="ev-dates">${sorted.map(chip).join("")}</span>${years.size === 1 ? `<small>${[...years][0]}${e.time ? ` · ${esc(e.time)}` : ""}</small>` : e.time ? `<small>${esc(e.time)}</small>` : ""}</span>`;
 }
 function upcomingSessions(events) {
-  return sessions(events.filter((e) => lastDay(e) >= TODAY).sort((a, b) => a.data.start.localeCompare(b.data.start)));
+  return sessions(events.filter(isUpcoming).sort((a, b) => a.data.start.localeCompare(b.data.start)));
 }
 
 function vensaCredit(label) {
@@ -282,12 +282,19 @@ function vensaCredit(label) {
 
 function eventsSection(home, events) {
   const upcoming = upcomingSessions(events);
-  const past = sessions(events.filter((e) => lastDay(e) < TODAY).sort((a, b) => b.data.start.localeCompare(a.data.start)));
-  const item = ({ data: e, body, dates }) => {
+  const past = sessions(events.filter((e) => !isUpcoming(e)).sort((a, b) => b.data.start.localeCompare(a.data.start)));
+  const item = (session) => {
+    const { data: e, body, dates } = session;
     const meta = [e.venue, e.with?.length ? `with ${e.with.join(", ")}` : "", e.level ? `${e.level} level` : ""].filter(Boolean).join(" · ");
-    const signupLinks = e.signup_links?.map(({ label, href }) =>
+    const programme = e.programme;
+    const programmeLinks = programme ? `<div class="ev-body">
+      <p><a href="${programmePath}">${esc(programme.programme_link)}</a></p>
+      ${programme.ai_link ? `<p><a href="${programmePath}#local-ai">${esc(programme.ai_link)}</a></p>` : ""}
+    </div>` : "";
+    const canRegister = isUpcoming(session);
+    const signupLinks = canRegister && e.signup_links?.map(({ label, href }) =>
       `<a class="btn prime" href="${esc(href)}">${esc(label)}<span aria-hidden="true">↗</span></a>`).join("");
-    return `<li class="ev${dates.length > 1 ? " ev-series" : ""}">${sessionWhen(e, dates)}<div class="ev-main"><h4>${esc(e.title)}</h4><p>${inline(e.summary)}</p>${meta ? `<p class="ev-meta">${esc(meta)}</p>` : ""}${signupLinks ? `<div class="ev-actions">${signupLinks}</div>` : ""}${body ? `<div class="ev-body">${markdown(body)}</div>` : ""}${e.signup ? `<a class="btn prime ev-signup" href="${esc(e.signup)}" target="_blank" rel="noopener">Sign up</a>` : ""}</div><span class="ev-kind" data-kind="${e.kind}">${e.kind}</span></li>`;
+    return `<li class="ev${dates.length > 1 ? " ev-series" : ""}">${sessionWhen(e, dates)}<div class="ev-main"><h4>${esc(e.title)}</h4><p>${inline(e.summary)}</p>${meta ? `<p class="ev-meta">${esc(meta)}</p>` : ""}${signupLinks ? `<div class="ev-actions">${signupLinks}</div>` : ""}${programmeLinks}${body ? `<div class="ev-body">${markdown(body)}</div>` : ""}${canRegister && e.signup ? `<a class="btn prime ev-signup" href="${esc(e.signup)}" target="_blank" rel="noopener">Sign up</a>` : ""}</div><span class="ev-kind" data-kind="${e.kind}">${e.kind}</span></li>`;
   };
   const next = upcoming.slice(0, 3);
   const more = upcoming.slice(3);
@@ -373,19 +380,6 @@ function aboutSection(home) {
 </section>`;
 }
 
-function siteFooter(site) {
-  return `<footer class="site-foot gutter">
-  <div class="wrap">
-    <div>
-      ${wordmark(site, 64)}
-      ${site.footer ? `<p>${inline(site.footer)}</p>` : ""}
-      ${site.github ? `<div><a class="site-github" href="${esc(site.github)}">GitHub <span aria-hidden="true">↗</span></a></div>` : ""}
-    </div>
-    ${vensaCredit(site.footer_support_label)}
-  </div>
-</footer>`;
-}
-
 function proposalSection(p, sections) {
   const shortcodes = {
     claims: ({ data }) => `<div class="claims">${data.claims.map((c) => `<div><p class="eyebrow">${esc(c.label)}</p><p><b>${inline(c.title)}</b> ${inline(c.text)}</p></div>`).join("")}</div>`,
@@ -417,7 +411,8 @@ const BASE_CSS = (options = {}) => `${assetExists("ABC-Areal.woff2") ? '@font-fa
 ${schemeCss(options)}
 ${ISO_CSS}
 ${THEME_CSS}
-${PAGE_CSS}`;
+${PAGE_CSS}
+${shellCss}`;
 // Preview crawlers can fetch the committed artwork without protected Vercel access.
 const socialImage = process.env.VERCEL_ENV === "preview" && /^[0-9a-f]{40}$/i.test(process.env.VERCEL_GIT_COMMIT_SHA ?? "")
   ? `https://raw.githubusercontent.com/Fishbiscuit/open-silicon-sg/${process.env.VERCEL_GIT_COMMIT_SHA}/assets/social-card.png`
@@ -485,22 +480,26 @@ const fab = fabScene({
   inlineDrawing: !externalHomeAssets,
 });
 const homeMotion = `${readFileSync(join(HERE, "hero.js"), "utf8")}
-${fab.js}
+${externalHomeAssets ? readFileSync(join(HERE, "load-fab.js"), "utf8") : fab.js}
 ${readFileSync(join(HERE, "atmosphere.js"), "utf8")}
 ${readFileSync(join(HERE, "highlight.js"), "utf8")}`;
-if (externalHomeAssets) writeFileSync(OUT("home-motion.js"), homeMotion);
+if (externalHomeAssets) {
+  writeFileSync(OUT("showcase.html"), C.showcase);
+  writeFileSync(OUT("home-motion.js"), homeMotion);
+  writeFileSync(OUT("fab-motion.js"), fab.js);
+}
 
 write("site", `<style>${BASE_CSS({ lightOnly: true })}${fab.css}${readFileSync(join(HERE, "vensa-credit.css"), "utf8")}</style>
 ${siteHeader(C.site)}
-<main>
+<main id="main" tabindex="-1">
 ${heroSection(C.home, C.hero, figs, C.site, C.events)}
-${joinSection(C.home)}
 ${fab.html}
 ${eventsSection(C.home, C.events)}
 ${exhibitionSection(C.home, C.exhibits)}
 ${aboutSection(C.home)}
+${joinSection(C.home)}
 </main>
-${siteFooter(C.site)}
+${siteFooter(C.site, vensaCredit(C.site.footer_support_label))}
 ${externalHomeAssets ? '<script type="module" src="/home-motion.js"></script>' : `<script type="module">${homeMotion}</script>`}`,
 HEAD(C.site.title) + (externalHomeAssets ? '<link rel="modulepreload" href="/home-motion.js">' : ""));
 

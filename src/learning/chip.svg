@@ -1,0 +1,37 @@
+<svg viewBox="0 0 440 324" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <pattern id="learn-grid" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".8" fill="var(--rule)"/></pattern>
+    <path id="learn-line" d="M-85 0h-28l-16 -16h-55" stroke="currentColor" stroke-width="2"/>
+    <g id="learn-edge">
+      <use href="#learn-line" y="-30"/><use href="#learn-line" y="-15"/>
+      <use href="#learn-line"/><use href="#learn-line" y="15"/><use href="#learn-line" y="30"/>
+    </g>
+    <g id="learn-pins" stroke="var(--text-strong)" fill="var(--bg)" stroke-width="1.5">
+      <path d="M-58 -73v-17h12v17m12 0v-17h12v17m12 0v-17h12v17m12 0v-17h12v17m12 0v-17h12v17"/>
+    </g>
+    <g id="learn-block">
+      <rect width="46" height="46" rx="2" fill="currentColor" fill-opacity=".13" stroke="currentColor"/>
+      <path d="M6 40V12h9V6m2 35V22h16V7m-8 35v-9h16" stroke="currentColor" stroke-width="3"/>
+      <circle cx="15" cy="6" r="3" fill="currentColor"/><circle cx="33" cy="7" r="3" fill="currentColor"/>
+    </g>
+  </defs>
+  <rect width="440" height="324" fill="url(#learn-grid)"/>
+  <g transform="translate(220 161) rotate(-18)">
+    <g color="var(--rule-strong)">
+      <use href="#learn-edge"/><use href="#learn-edge" transform="rotate(180)"/>
+      <use href="#learn-edge" transform="rotate(90) scale(.79 1)"/>
+      <use href="#learn-edge" transform="rotate(270) scale(.79 1)"/>
+    </g>
+    <rect x="-72" y="-62" width="151" height="151" rx="8" fill="var(--rule)" opacity=".7"/>
+    <use href="#learn-pins"/><use href="#learn-pins" transform="rotate(90)"/>
+    <use href="#learn-pins" transform="rotate(180)"/><use href="#learn-pins" transform="rotate(270)"/>
+    <rect x="-75" y="-75" width="150" height="150" rx="6" stroke="var(--text-strong)" stroke-width="2" fill="var(--bg)"/>
+    <circle cx="-64" cy="-64" r="4" fill="var(--accent)"/>
+    <rect x="-58" y="-58" width="116" height="116" stroke="var(--rule-strong)"/>
+    <use class="lesson-cell" href="#learn-block" transform="translate(-50 -50)"/>
+    <use class="lesson-cell" href="#learn-block" transform="rotate(90) translate(-50 -50)"/>
+    <use class="lesson-cell" href="#learn-block" transform="rotate(180) translate(-50 -50)"/>
+    <use class="lesson-cell" href="#learn-block" transform="rotate(270) translate(-50 -50)"/>
+    <path class="lesson-signal" d="M-184 -16h55l16 16H113l16 16h55" stroke="var(--accent)" stroke-width="2" pathLength="1"/>
+  </g>
+</svg>

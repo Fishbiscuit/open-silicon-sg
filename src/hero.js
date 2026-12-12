@@ -331,7 +331,7 @@
   let t = 0, playing = !still.matches, visible = true, last = null, frame = 0, done = false;
   // The card waits until someone is looking: a first scroll, its caption in view, or six seconds.
   let waiting = !still.matches;
-  const begin = () => { waiting = false; };
+  const begin = () => { if (waiting) { waiting = false; run(); } };
   addEventListener("scroll", begin, { once: true, passive: true });
   setTimeout(begin, 6000);
   new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) begin(); }, { threshold: 0.9 }).observe(capEl);
@@ -445,7 +445,7 @@
     frame = playing && visible && !done ? requestAnimationFrame(tick) : 0;
   }
   const run = () => {
-    const active = playing && visible && !document.hidden && !done;
+    const active = playing && visible && !waiting && !document.hidden && !done;
     stage.classList.toggle("paused", !active);
     if (!active) {
       if (frame) cancelAnimationFrame(frame);
@@ -514,6 +514,9 @@
   document.addEventListener("visibilitychange", run);
 
   window.__hero = { seek: (s) => { finale(false); clearManual(); t = s; capIndex = null; render(); }, pause: () => setPlaying(false), finale: () => finale(true), BEAT, AT, SEG, END_AT, TOTAL };
-  if (still.matches) finale(true);
-  else { render(); run(); }
+  still.addEventListener("change", () => { if (still.matches) setPlaying(false); });
+  render();
+  if (still.matches) setPlaying(false);
+  else run();
+  root.querySelector(".stage-wrap").removeAttribute("data-unplayed");
 })();

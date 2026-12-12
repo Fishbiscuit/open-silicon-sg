@@ -474,6 +474,9 @@ export function cellScene(spec, { W = 900, H = 640 } = {}) {
   // A memory cell sits in a regular array; logic cells sit in mixed rows.
   const types = spec.cell === "sram" ? [["sram", 6]] : [["inv", 3], ["nand2", 4], ["nor2", 4], ["buf", 4], ["dff", 19], ["buf", 6], ["inv", 3], ["fill", 1], ["tap", 1], ["fill", 2]];
   const out = [];
+  // Repeated instances share one drawing per cell type and width. Keep
+  // references local to this die so each zoom and schematic stays independent.
+  const shapes = new Map();
   let focus = null;
   for (let r = 0; r < rows; r++) {
     const flip = r % 2 === 1;
@@ -485,11 +488,13 @@ export function cellScene(spec, { W = 900, H = 640 } = {}) {
       let forced = false;
       if (r === focusRow && !focus && s <= focusSite && s + t[1] > focusSite - 1) { t = [spec.cell, spec.cell === "sram" ? 6 : spec.cell === "inv" ? 3 : 4]; forced = true; }
       if (s + t[1] > sites) t = ["fill", sites - s];
-      const c = cellLayout(t[0], t[1]);
+      const id = `${spec.id}-cell-${t[0]}-${t[1]}`;
+      if (!shapes.has(id)) shapes.set(id, cellLayout(t[0], t[1]));
+      const c = shapes.get(id);
       const x0 = s * SITE;
       const tf = flip ? `translate(${x0} ${y0 + ROW}) scale(1 -1)` : `translate(${x0} ${y0})`;
       const isFocus = forced;
-      cells.push(`<g transform="${tf}"${isFocus ? ' class="focus-cell"' : ""}>${c.svg}<rect width="${c.w}" height="${ROW}" fill="none" stroke="var(--lay-cellline)" stroke-width=".5"/></g>`);
+      cells.push(`<use href="#${id}" transform="${tf}"${isFocus ? ' class="focus-cell"' : ""}/>`);
       if (isFocus) focus = { x: x0, y: y0, w: c.w, cell: c, flip };
       s += t[1];
     }
@@ -520,7 +525,8 @@ export function cellScene(spec, { W = 900, H = 640 } = {}) {
   const closeScale = Math.min(W / closeW, H / (ROW + pad * 2)) / fit;
   // Standard-cell rows abut mirrored, so a copy above and below fills the frame at the join with the die.
   const rowsId = `${spec.id}-rows`;
-  const rows3 = `${rect(-40, -height - 60, width + 80, height * 3 + 120, C.sub)}<g id="${rowsId}">${out.join("")}</g><use href="#${rowsId}" transform="scale(1 -1)"/><use href="#${rowsId}" transform="translate(0 ${height * 2}) scale(1 -1)"/>`;
+  const defs = [...shapes].map(([id, c]) => `<g id="${id}">${c.svg}<rect width="${c.w}" height="${ROW}" fill="none" stroke="var(--lay-cellline)" stroke-width=".5"/></g>`).join("");
+  const rows3 = `<defs>${defs}</defs>${rect(-40, -height - 60, width + 80, height * 3 + 120, C.sub)}<g id="${rowsId}">${out.join("")}</g><use href="#${rowsId}" transform="scale(1 -1)"/><use href="#${rowsId}" transform="translate(0 ${height * 2}) scale(1 -1)"/>`;
   return {
     id: `${spec.id}-cells`,
     W,

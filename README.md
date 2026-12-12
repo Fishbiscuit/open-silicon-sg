@@ -24,6 +24,13 @@ elapsed-time playback, pause/resume, offscreen and hidden-tab behaviour, and
 reduced motion. Visually check both animation timelines, transitions and controls at desktop
 and phone widths. The optional photograph comparison is disabled on the homepage.
 
+In a production-shaped preview, the opening runs from `home-motion.js`.
+The heavier `fab-motion.js` drawing loads as its stage approaches the viewport.
+Check that the nine text steps remain readable with that request blocked.
+The standalone source build keeps both drawings inline for local use.
+Registration controls are omitted for past sessions at build time in Singapore.
+Rebuild after the final day of an event to refresh the archive.
+
 ## Production builds
 
 The Vercel project builds this repository. Production builds retrieve a pinned revision of the private production asset bundle, including the existing scoped `/ite3/` companion and its notices. They fail if the bundle, the font, a referenced image, the companion or the observability configuration is missing. The private bundle is not licensed under this repository's Apache licence.

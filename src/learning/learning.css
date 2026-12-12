@@ -1,0 +1,44 @@
+.lessons {padding-block:clamp(28px,5vw,76px);overflow-wrap:anywhere}
+.lessons [hidden] {display:none!important}
+.lesson-opening,.lesson-end,.lesson-lab {display:grid;grid-template-columns:1.16fr 1fr;gap:clamp(20px,5vw,84px);align-items:center}
+.lesson-opening>* ,.lesson-lab>* {min-width:0}
+.lesson-opening figure {margin:0}
+.lesson-opening img,.lesson-opening svg {display:block;width:100%;height:auto}
+.lesson-opening figcaption,.lesson-board span {font:14px/1.4 var(--mono);color:var(--accent);text-align:center;display:block}
+.lesson-board span {padding-top:12px}
+.lesson-actions {display:flex;gap:10px 24px;flex-wrap:wrap;align-items:center;margin-block:24px}
+.lesson-cell {color:var(--rule-strong);transition:color .5s ease}
+.lesson-cell.complete {color:var(--accent)}
+.lesson-signal {stroke-dasharray:1;stroke-dashoffset:var(--remaining,1);transition:stroke-dashoffset .6s ease}
+.lessons section {padding-top:clamp(30px,5vw,70px);margin-top:clamp(30px,5vw,70px);border-top:1px solid var(--rule);scroll-margin-top:80px}
+.lessons h2 {font-size:clamp(28px,3.7vw,50px);line-height:1.06;letter-spacing:-.035em;margin:0 0 18px}
+.lessons section p:not(.os-kicker) {max-width:65ch;font-size:clamp(16px,1.4vw,19px);line-height:1.5;margin:8px 0 14px}
+.lesson-rows {list-style:none;padding:0;margin:22px 0 0}
+.lesson-rows li {border-top:1px solid var(--rule)}
+.lesson-rows a {display:grid;grid-template-columns:1fr 1.45fr auto;gap:20px;color:inherit;text-decoration:none;align-items:baseline;padding:23px 0;font-size:17px;line-height:1.45}
+.lesson-rows a:is(:hover,:focus-visible) strong,.lesson-end a {color:var(--accent);text-decoration:underline;text-underline-offset:.22em}
+.lesson-rows strong {font-size:clamp(21px,2.1vw,30px);line-height:1.15;letter-spacing:-.025em}
+.lesson-state {color:var(--accent);font:14px var(--mono)}
+.lesson-state span:last-child {font-size:22px}
+.lesson-state span:first-child:not([hidden])+span {display:none}
+.lesson-lab {align-items:start;margin-top:30px}
+.lesson-code {padding:18px;background:var(--bg-raised);margin-bottom:16px;font:clamp(13px,1.5vw,19px)/1.5 var(--mono)}
+.lesson-code div {padding-block:5px}
+.lesson-code select {appearance:auto;color:var(--accent);background:var(--bg);font:inherit;min-height:44px;border:1px solid var(--rule-strong);padding:4px}
+.lesson-lab button {cursor:pointer;font:inherit}
+.lesson-lab table {width:100%;border-collapse:collapse;text-align:center;font:clamp(13px,1.2vw,16px)/1.3 var(--mono)}
+.lesson-lab td,.lesson-lab th {border-bottom:1px solid var(--rule);padding:10px 3px}
+.lesson-lab caption {caption-side:bottom;padding-top:14px;color:var(--muted)}
+.lesson-lab .mismatch {background:var(--accent-soft);font-weight:bold}
+.lesson-end {align-items:start}
+.lesson-end a {display:flex;width:fit-content;align-items:center;min-height:44px;font-size:18px}
+@media(max-width:740px){
+ .lesson-opening,.lesson-end,.lesson-lab {grid-template-columns:1fr;gap:20px}
+ .lesson-opening figure {max-width:390px;margin-inline:auto}
+ .lesson-rows a {grid-template-columns:1fr auto;gap:9px}
+ .lesson-rows a>span:first-of-type {grid-row:2;grid-column:1/-1}
+ .lesson-opening .os-title {font-size:clamp(40px,11vw,70px)}
+ .lesson-code {padding:9px}
+ .lesson-actions {margin-bottom:0}
+}
+@media(prefers-reduced-motion:reduce){.lesson-cell,.lesson-signal {transition:none}}

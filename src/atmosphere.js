@@ -62,17 +62,29 @@
       g.globalAlpha = 1;
     }
     function tick(now) {
-      const dt = last ? Math.min(0.05, (now - last) / 1000) : 0;
-      last = now;
-      if (!stage.classList.contains("paused")) t += dt;
-      if (Math.floor(t * 2) !== Math.floor((t - dt) * 2)) retint();
-      draw();
-      frame = visible && !still.matches ? requestAnimationFrame(tick) : 0;
+      // Dust moves slowly. Limit canvas redraws even on high-refresh displays.
+      if (!last || now - last >= 1000 / 24) {
+        t += last ? Math.min(0.1, (now - last) / 1000) : 0;
+        last = now;
+        draw();
+      }
+      frame = requestAnimationFrame(tick);
     }
-    const start = () => { if (!frame && visible && !still.matches) { last = 0; frame = requestAnimationFrame(tick); } };
+    const sync = () => {
+      const active = visible && !document.hidden && !still.matches && !stage.classList.contains("paused");
+      if (active && !frame) {
+        last = 0;
+        frame = requestAnimationFrame(tick);
+      } else if (!active && frame) {
+        cancelAnimationFrame(frame);
+        frame = 0;
+      }
+    };
     new ResizeObserver(() => { size(); draw(); }).observe(cv);
-    new IntersectionObserver((es) => { visible = es[es.length - 1].isIntersecting; start(); }, { threshold: 0.05 }).observe(stage);
-    document.addEventListener("visibilitychange", () => { if (document.hidden) visible = false; });
+    new IntersectionObserver((es) => { visible = es[es.length - 1].isIntersecting; sync(); }, { threshold: 0.05 }).observe(stage);
+    new MutationObserver(sync).observe(stage, { attributes: true, attributeFilter: ["class"] });
+    still.addEventListener("change", sync);
+    document.addEventListener("visibilitychange", sync);
     document.addEventListener("click", (e) => { if (e.target.closest("[data-set-scheme]")) setTimeout(() => { retint(); draw(); }, 50); });
     size();
     retint();

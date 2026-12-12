@@ -436,6 +436,12 @@ export function fabScene({ W = 1200, H = 560, copy, site, checkImage = "", inlin
 .fab-head h2{font-family:var(--display);font-weight:500;font-size:clamp(32px,4.2vw,58px);line-height:1;color:var(--text-strong);margin:.35em 0 0;text-wrap:balance}
 .fab-head>p{margin:0;max-width:60ch;color:var(--text)}
 .fab-stage{position:relative;aspect-ratio:${W}/${H};width:100%;border:1px solid var(--rule);overflow:hidden;background:var(--stage)}
+.fab-figure{position:relative}
+.fab-steps{display:none}
+.fab-figure[data-unplayed]>:not(.fab-steps){visibility:hidden}
+.fab-figure[data-unplayed] .fab-steps{position:absolute;inset:0;display:grid;align-content:start;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:1em 2em;overflow:auto;margin:0;padding:1em 1em 1em 2em;font-size:15px}
+.fab-steps b{display:block;color:var(--accent)}
+@media(scripting:none){.fab-figure[data-unplayed]>:not(.fab-steps){display:none}.fab-figure[data-unplayed] .fab-steps{position:static}}
 .fab-stage .iso-svg{width:100%;height:100%;overflow:hidden}
 .fab .hot{fill:var(--m-hot-top);opacity:.8}
 .fab .port{fill:var(--port);stroke:var(--port-edge);stroke-width:.8}
@@ -522,7 +528,9 @@ export function fabScene({ W = 1200, H = 560, copy, site, checkImage = "", inlin
       <div><p class="eyebrow">${esc(copy.eyebrow)}</p><h2 id="fab-title">${emphasise(copy.title, copy.title_emphasis)}</h2></div>
       <p>${esc(copy.intro)}</p>
     </div>
-    <div class="fab-stage">
+    <div class="fab-figure" data-unplayed>
+      <ol class="fab-steps">${STATIONS.map((st) => `<li><b>${esc(st.name)}</b> ${esc(st.fact)}</li>`).join("")}</ol>
+    <div class="fab-stage paused">
       <div class="keylight" aria-hidden="true"></div>
       ${inlineDrawing ? svg : ""}
       <div class="vignette" aria-hidden="true"></div><div class="grain" aria-hidden="true"></div>
@@ -537,6 +545,7 @@ export function fabScene({ W = 1200, H = 560, copy, site, checkImage = "", inlin
         <button type="button" class="btn" data-fab-pause aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3v10M11 3v10"/></svg><span>Pause</span></button>
         <button type="button" class="btn" data-fab-replay><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.2 8a4.8 4.8 0 1 0 1.4-3.4M3 2.6v2.6h2.6"/></svg><span>Replay</span></button>
       </div>
+    </div>
     </div>
   </div>
   <script type="application/json" id="fab-data">${JSON.stringify({ W, H, anchors, xs: XS, over, close, lead, steps: STEPS, stations: STATIONS, closing: copy.closing, closingLabel: copy.closing_label, closingTitle: copy.closing_title }).replace(/</g, "\\u003c")}</script>
@@ -801,7 +810,9 @@ const FAB_JS = `
     set();
   }
   window.__fab = { seek: (s) => { t = s; render(); }, pause: () => setPlaying(false), T0, END, TOTAL };
-  if (still.matches) t = TOTAL;
+  still.addEventListener("change", () => { if (still.matches) setPlaying(false); });
+  if (still.matches) { t = TOTAL; setPlaying(false); }
   render();
+  root.querySelector(".fab-figure").removeAttribute("data-unplayed");
 })();
 `;

@@ -3,9 +3,8 @@ eyebrow: Why open silicon
 title: From sand to chip
 title_emphasis: chip
 intro: >
-  Chip design and manufacturing can be expensive. Open tools let more people
-  design chips. Sharing a manufacturing run can reduce the cost of making
-  them. A published design can be checked against the silicon.
+  Follow a chip from quartz to a working phone. Open tools let you design a circuit,
+  and sharing a manufacturing run with other designers can bring down the cost.
 scrub_label: Move through chip fabrication
 closing_label: Check
 closing_title: Check the chip against its design

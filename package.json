@@ -2,9 +2,16 @@
   "name": "open-silicon-sg",
   "private": true,
   "scripts": {
-    "build": "node scripts/vercel-build.mjs"
+    "build": "node scripts/vercel-build.mjs",
+    "postbuild": "node scripts/check-site.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "check:site": "node scripts/check-site.mjs",
+    "test:browser": "playwright test --config=tests/browser.config.mjs"
   },
   "dependencies": {
     "@vercel/blob": "2.8.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.0"
   }
 }

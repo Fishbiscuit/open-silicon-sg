@@ -15,7 +15,7 @@ function player({reduced = false} = {}) {
   function node(key) {
     if (!nodes.has(key)) nodes.set(key, {
       dataset: {u:'1 0',fx:'0',at:'0',overlayLabel:'plan overlay'}, value:'50', style:{setProperty(){}},
-      classList:{toggle(){}}, setAttribute(){}, toggleAttribute(){},
+      classList:{toggle(){}}, setAttribute(){}, removeAttribute(){}, toggleAttribute(){},
       getBoundingClientRect:()=>({width:1000,height:500}),
       querySelector:s=>node(key+' '+s), querySelectorAll:s=>list(s),
       addEventListener:(type,fn)=>events[key+':'+type]=fn,
@@ -27,7 +27,8 @@ function player({reduced = false} = {}) {
   function list(s) { return Array.from({length:s==='[data-step]'?data.steps.length:13},(_,i)=>node(s+i)); }
   node('[data-fab] #fab-data').textContent = JSON.stringify(data);
   const document = {hidden:false,querySelector:node,addEventListener:(type,fn)=>events[type]=fn};
-  const context = {document,window:{},matchMedia:()=>({matches:reduced}),
+  const motion = { matches:reduced, addEventListener:(type,fn)=>events.motion=fn };
+  const context = {document,window:{},matchMedia:()=>motion,
     IntersectionObserver:class { constructor(fn){observer=fn;} observe(){} },
     requestAnimationFrame:fn=>{frames.set(++serial,fn);return serial;},cancelAnimationFrame:id=>frames.delete(id)};
   // Observe clock state without adding a new public production debug API.
@@ -39,6 +40,7 @@ function player({reduced = false} = {}) {
     visible(value){observer([{isIntersecting:value}]);},
     hidden(value){document.hidden=value;events.visibilitychange();},
     pause(){context.window.__fab.pause();},
+    reduce(){motion.matches=true; events.motion();},
     toggle(){events['[data-fab] [data-fab-pause]:click']();},
     seek(value){node('[data-fab] [data-fab-scrub]').value=String(value);events['[data-fab] [data-fab-scrub]:input']();},
   };
@@ -74,4 +76,10 @@ test('timeline input pauses at the chosen position, including both ends',()=>{
   const p=player();p.visible(true);p.frame(0);
   for(const value of [0,500,1000]){p.seek(value);assert.equal(p.time,p.total*value/1000);assert.equal(p.pending,0);}
   p.toggle();p.frame(100);assert.equal(p.time,0);p.frame(200);assert.equal(p.time,.1);
+});
+
+test('enabling reduced motion stops an active drawing until manual play',()=>{
+  const p=player();p.visible(true);p.frame(0);p.frame(100);p.reduce();
+  assert.equal(p.pending,0);p.hidden(true);p.hidden(false);assert.equal(p.pending,0);
+  p.toggle();assert.equal(p.pending,1);
 });

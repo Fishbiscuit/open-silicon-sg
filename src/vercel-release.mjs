@@ -1,5 +1,7 @@
-import { readFileSync, mkdirSync, writeFileSync, cpSync, existsSync } from 'node:fs';
+import { writeHubs } from './hubs.mjs';
+import { readFileSync, rmSync, mkdirSync, writeFileSync, cpSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
+import { pathToFileURL } from 'node:url';
 const raw = process.env.VERCEL_OBSERVABILITY_CLIENT_CONFIG;
 if (!raw) throw new Error('Vercel observability configuration was not provided');
 const config = JSON.parse(raw);
@@ -11,14 +13,19 @@ const snippet = `<script>window.va=window.va||function(){(window.vaq=window.vaq|
 const html = readFileSync('out/site-preview.html','utf8').replace('</body>',snippet+'</body>');
 mkdirSync('public',{recursive:true});writeFileSync('public/index.html',html);
 cpSync('out/home-motion.js', 'public/home-motion.js');
+cpSync('out/fab-motion.js', 'public/fab-motion.js');
 cpSync(join(process.env.RELEASE_ASSET_ROOT, 'assets', 'ABC-Areal.woff2'), 'public/ABC-Areal.woff2');
 cpSync('assets/social-card.png', 'public/social-card.png');
 cpSync('src/vensa-credit.css', 'public/vensa-credit.css');
 cpSync(join(process.env.RELEASE_ASSET_ROOT, 'assets', 'vensa-wordmark.svg'), 'public/vensa-wordmark.svg');
+const showcase = readFileSync('out/showcase.html', 'utf8');
 const companion = join(process.env.RELEASE_ASSET_ROOT || '', 'ite3');
 if (!process.env.RELEASE_ASSET_ROOT || !existsSync(join(companion, 'index.html')) || !existsSync(join(companion, 'aerolamp/index.html'))) throw new Error('Pinned companion bundle is missing');
 {
   cpSync(companion, 'public/ite3', { recursive: true });
+  const catalogue = pathToFileURL(join(companion, '..', 'catalogue', 'build.mjs'));
+  const { buildCatalogue } = await import(catalogue);
+  buildCatalogue('public/ite3', { showProgramme: Boolean(showcase) });
   // The carousel runs inside the hub page; count the hub once, not the iframe.
   const configText = JSON.stringify({analytics:a,speedInsights:s}).replaceAll('<','\\u003c');
   const companionSnippet = `<script>if(new URLSearchParams(location.search).get('embed')!=='carousel'){const c=${configText};window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};window.si=window.si||function(){(window.siq=window.siq||[]).push(arguments)};for(const [x,attrs] of [[c.analytics,['viewEndpoint','eventEndpoint']],[c.speedInsights,['endpoint']]]){const el=document.createElement('script');el.src=/^(?:https?:)?\\/\\//.test(x.scriptSrc)||x.scriptSrc.startsWith('/')?x.scriptSrc:'/'+x.scriptSrc;el.defer=true;for(const key of attrs)if(x[key])el.setAttribute('data-'+key.replace(/[A-Z]/g,m=>'-'+m.toLowerCase()),/^(?:https?:)?\\/\\//.test(x[key])||x[key].startsWith('/')?x[key]:'/'+x[key]);document.body.appendChild(el)}}</script>`;
@@ -33,13 +40,19 @@ for (const name of ['index.html', 'og-image.png', 'favicon.svg', 'favicon-32.png
   cpSync(join(process.env.RELEASE_ASSET_ROOT, 'symposium', name), join('public/symposium', name));
 }
 
-// The public programme contains only the sessions that anyone can attend.
-mkdirSync('public/showcase', { recursive: true });
-for (const name of ['index.html', 'threshold.png', 'share.jpg']) {
-  cpSync(join(process.env.RELEASE_ASSET_ROOT, 'showcase', name), join('public/showcase', name));
-}
-for (const name of ['favicon.svg', 'apple-touch-icon.png']) {
-  cpSync(join('public/symposium', name), join('public/showcase', name));
+// build.mjs renders the public programme in the same pass as the homepage.
+if (showcase) {
+  mkdirSync('public/showcase', { recursive: true });
+  writeFileSync('public/showcase/index.html', showcase);
+  for (const name of ['threshold.png', 'share.jpg']) {
+    cpSync(join(process.env.RELEASE_ASSET_ROOT, 'showcase', name), join('public/showcase', name));
+  }
+  for (const name of ['favicon.svg', 'apple-touch-icon.png']) {
+    cpSync(join('public/symposium', name), join('public/showcase', name));
+  }
+} else {
+  // A local incremental rebuild must also withdraw a previously public programme.
+  rmSync('public/showcase/index.html', { force: true });
 }
 
 mkdirSync('public/tinytapeout-TA', { recursive: true });
@@ -52,3 +65,5 @@ for (const name of ['chipdesign', 'chipdesign-instructor']) {
   if (!existsSync(join(dir, 'index.html'))) throw new Error(`Pinned workshop pages are missing: workshops/${name}`);
   cpSync(dir, join('public', 'workshops', name), { recursive: true });
 }
+
+writeHubs('public', { publicShowcase: Boolean(showcase), snippet });
