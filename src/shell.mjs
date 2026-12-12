@@ -18,18 +18,28 @@ function wordmark(site, path) {
   return `<a class="wordmark" href="${path === "/" ? "#top" : "/"}" aria-label="${esc(site.name)}">${markSvg(site)}<span>${esc(site.wordmark)}${suffix}</span></a>`;
 }
 
-function navigationLinks(items, path) {
+const sectionIcons = {
+  "/#events": '<rect x="3.5" y="5.5" width="17" height="15" rx="2"/><path d="M7.5 3.5v4m9-4v4m-13 3h17m-12 5h2m3 0h2"/>',
+  "/#exhibition": '<path d="M3.5 8.5 12 4l8.5 4.5v2h-17zm2.5 2v7m4-7v7m4-7v7m4-7v7M4 17.5h16m-17 3h18"/>',
+  "/#about": '<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5m0-8h.01"/>',
+};
+
+function navigationLinks(items, path, icons = {}) {
   return items.map(item => {
     check({ file: "content/site.md", data: item }, { href: "route", label: "string" });
-    const current = item.href === path ? "page" : path.startsWith(item.href) || (path === "/chips/" && item.href === "/explore/") ? "location" : "";
-    return `<a href="${esc(item.href)}"${current ? ` aria-current="${current}"` : ""}>${esc(item.label)}</a>`;
+    const icon = icons[item.href];
+    const href = path === "/" && item.href.startsWith("/#") ? item.href.slice(1) : item.href;
+    const current = item.href === path ? "page" : path.startsWith(item.href) ? "location" : "";
+    const label = esc(item.label);
+    const body = icon ? `<svg viewBox="0 0 24 24" aria-hidden="true">${icon}</svg><span aria-hidden="true">${label}</span>` : label;
+    return `<a href="${esc(href)}"${icon ? ` aria-label="${label}"` : ""}${current ? ` aria-current="${current}"` : ""}>${body}</a>`;
   }).join("");
 }
 
 export function siteHeader(site, path = "/") {
   return `<a class="os-skip" href="#main">${esc(site.skip_label ?? "Skip to content")}</a>
   <header id="top" class="site-head">
-    <div class="head-row">${wordmark(site, path)}<nav class="site-nav" aria-label="Sections">${navigationLinks(site.nav, path)}</nav></div>
+    <div class="head-row">${wordmark(site, path)}<nav class="site-nav" aria-label="Sections">${navigationLinks(site.nav, path, sectionIcons)}</nav></div>
     <svg class="site-signal" viewBox="0 0 1200 14" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" vector-effect="non-scaling-stroke" d="M0 7H192L198 1H325L331 7H764L770 13H936L942 7H1200"/></svg>
   </header>`;
 }
@@ -89,7 +99,7 @@ function hub(name, publicShowcase = false) {
   const file = "content/home.md, " + name;
   if (!data) throw new ContentError(file + ": missing hub");
   check({ file, data }, { title: "string", intro: "text", action: "string", href: "route", artwork: "shed|wafer|network", links: "list" });
-  const nav = site.nav.find(item => item.href === "/" + name + "/");
+  const nav = site.footer_links?.find(item => item.href === "/" + name + "/");
   const links = data.links.filter(link => publicShowcase || link.href !== programmePath).map(link => {
     check({ file, data: link }, { label: "string", text: "text", href: "string" });
     if (!/^(?:https:\/\/|\/(?![\/\\])|mailto:)/.test(link.href)) throw new ContentError(file + ": invalid link");

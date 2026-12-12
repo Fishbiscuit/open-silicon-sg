@@ -3,8 +3,9 @@ eyebrow: Why open silicon
 title: From sand to chip
 title_emphasis: chip
 intro: >
-  Follow a chip from quartz to a working phone. Open tools let you design a circuit,
-  and sharing a manufacturing run with other designers can bring down the cost.
+  Follow a chip from quartz to a working phone. With open tools, you can design
+  a circuit yourself. With a published layout, you can compare the drawing
+  with what was made in silicon.
 scrub_label: Move through chip fabrication
 closing_label: Check
 closing_title: Check the chip against its design

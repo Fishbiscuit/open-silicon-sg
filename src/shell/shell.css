@@ -7,8 +7,14 @@
 .mark .cells rect{fill:var(--text-strong)}
 .mark .s{font:500 15px var(--display);fill:var(--text-strong)}
 .mark .g{font:500 6.6px var(--display);fill:var(--accent);letter-spacing:.02em}
-.site-nav{display:flex;justify-content:flex-end;gap:clamp(10px,2.2vw,30px);margin-left:auto;font-size:15px;flex-wrap:wrap}
-.site-nav a{color:var(--text);text-decoration:none;min-width:44px;min-height:44px;display:inline-flex;align-items:center;white-space:nowrap}
+.site-nav{display:flex;align-items:center;gap:4px;margin-left:auto}
+.site-nav a{position:relative;color:var(--text);text-decoration:none;min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;border-radius:6px}
+.site-nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.site-nav a span{position:absolute;top:100%;left:50%;transform:translateX(-50%);padding:5px 9px;background:var(--text-strong);color:var(--bg);font:500 13px/1.35 var(--body);border-radius:3px;pointer-events:none;visibility:hidden;z-index:1}
+.site-nav a:last-child span{left:auto;right:0;transform:none}
+.site-nav a:is(:hover,:focus-visible){color:var(--accent);background:color-mix(in srgb,var(--accent) 8%,transparent)}
+.site-nav a:focus-visible span{visibility:visible}
+@media(hover:hover){.site-nav a:hover span{visibility:visible}}
 .site-foot{border-top:1px solid var(--rule);padding-block:40px 56px;background:var(--bg-raised)}
 .site-foot .wrap{max-width:1200px;margin-inline:auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px 32px}
 .site-foot p{margin:10px 0 0;max-width:56ch;font-size:14px}
@@ -19,27 +25,23 @@
 .site-foot nav{display:flex;gap:0 22px;align-items:center;flex-wrap:wrap}
 .site-foot nav a{display:inline-flex;align-items:center;min-height:44px;color:var(--text);font-size:14px;text-decoration:none}
 .site-foot nav a:hover{text-decoration:underline;text-underline-offset:.25em}
-.site-nav a{position:relative;justify-content:center}
-.site-nav a:is(:hover,:focus-visible,[aria-current]){color:var(--accent)}
-.site-nav a::after{content:"";position:absolute;inset:auto 0 0;height:2px;background:currentColor;transform-origin:left;transform:scaleX(0)}
-.site-nav a:is(:hover,:focus-visible,[aria-current])::after{transform:scaleX(1)}
 .site-signal{display:block;position:absolute;bottom:-7px;left:0;width:100%;height:14px;pointer-events:none;stroke:var(--accent);stroke-width:1.5;fill:none;opacity:0}
 @media(max-width:720px){
   .site-head{position:relative;top:auto}
-  .head-row{flex-direction:column;align-items:stretch;padding-top:4px}
-  .site-head .wordmark{align-self:flex-start;font-size:16px;gap:8px}
+  .head-row{gap:4px;min-height:52px}
+  .site-head .wordmark{font-size:clamp(14px,4.2vw,16px);gap:6px}
   .site-head .wordmark .mark{width:32px;height:32px}
-  .site-nav{margin:0;justify-content:space-between;gap:0 3px;font-size:clamp(12px,3.6vw,15px)}
+  .site-nav{gap:0}
   .site-foot .wrap{display:grid;gap:18px}
   .site-foot nav{gap:0 16px}
   .site-foot .vensa-credit img{width:108px}
 }
+@media(max-width:319px){.site-head .wordmark span{display:none}}
 @media(prefers-reduced-motion:no-preference){
   @view-transition{navigation:auto}
   .site-head{view-transition-name:site-header}
   ::view-transition-old(root){animation:os-out .16s ease both}
   ::view-transition-new(root){animation:os-in .28s var(--ease) both}
-  .site-nav a::after{transition:transform .24s var(--ease)}
   .site-signal{stroke-dasharray:.12 .88;animation:os-trace .86s ease-out both}
   @keyframes os-trace{0%{stroke-dashoffset:.12;opacity:0}15%,70%{opacity:.8}100%{stroke-dashoffset:-1;opacity:0}}
   @keyframes os-out{to{opacity:0}}

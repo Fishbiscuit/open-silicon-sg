@@ -10,26 +10,30 @@ social_image_alt: Open Silicon Singapore. Anyone should be able to make a chip. 
 github: https://github.com/Fishbiscuit/open-silicon-sg
 footer_support_label: Supported by
 nav:
+  - label: Events
+    href: /#events
+  - label: Exhibitions
+    href: /#exhibition
+  - label: About
+    href: /#about
+skip_label: Skip to content
+footer_links:
+  - label: Workshops
+    href: /workshops/
   - label: Learn
     href: /learn/
   - label: Explore
     href: /explore/
-  - label: Workshops
-    href: /workshops/
+  - label: Chip gallery
+    href: /chips/
+  - label: In the Ether
+    href: /ite3/
+  - label: Workshop report
+    href: /workshops/report/
   - label: Community
     href: /community/
   - label: About
     href: /about/
-skip_label: Skip to content
-footer_links:
-  - label: Chip gallery
-    href: /chips/
-  - label: Events
-    href: /#events
-  - label: Exhibition
-    href: /ite3/
-  - label: Workshop report
-    href: /workshops/report/
 credits_label: Sources and notes
 credits: >
   Drawings made with Anatomy (MIT). The transistor cells follow the open

@@ -42,9 +42,9 @@ const TODAY = process.env.BUILD_DATE ?? new Date().toLocaleDateString("en-CA", {
 const S = {
   site: { name: "string", wordmark: "string", wordmark_suffix: "string?", mark_symbol: "string?", mark_label: "string?", title: "string", social_description: "text?", social_image_alt: "text?", nav: "list", skip_label: "string?", footer_links: "list?", footer: "text?", footer_support_label: "string?", github: "url?", credits: "text", credits_label: "string?" },
   home: {
-    hero_eyebrow: "string", hero_title: "string", hero_emphasis: "string?", hero_lede: "text", hero_actions: "list?", hero_next_label: "string?", hero_next_all: "string?", join_title: "string?", join: "list?",
-    events_eyebrow: "string?", events_title: "string", events_emphasis: "string?", events_intro: "text?", events_support_label: "string?",
-    exhibition_title: "string", exhibition_intro: "text?", exhibition_dates: "string?", exhibition_link: "url?", exhibition_link_label: "string?", exhibition_details_link: "route?", exhibition_details_label: "string?", exhibition_carousel_title: "string?", exhibition_all_label: "string?",
+    hero_eyebrow: "string?", hero_title: "string", hero_emphasis: "string?", hero_lede: "text?", hero_actions: "list?", hero_next_label: "string?", hero_next_all: "string?", join_title: "string?", join: "list?",
+    events_eyebrow: "string?", events_title: "string", events_emphasis: "string?", events_intro: "text?", events_resources: "text?", events_follow: "text?", events_support_label: "string?",
+    exhibition_gallery: "string?", exhibition_title: "string", exhibition_intro: "text?", exhibition_dates: "string?", exhibition_link: "url?", exhibition_link_label: "string?", exhibition_details_link: "route?", exhibition_details_label: "string?", exhibition_carousel_title: "string?", exhibition_all_label: "string?",
     hubs: "map?", about_eyebrow: "string?", about_title: "string", about_emphasis: "string?", about_text: "text", audiences: "list?",
   },
   hero: { readout: "string?", scrub_label: "string?", flip_hint: "string?", open_title: "string?", open_label: "string?", open: "text?", open_layers: "list?", floorplan_labels: "map?", crystal_title: "string?", crystal: "text?", finale_title: "string", finale: "text", end_line: "string?", summary: "text", objects: "list" },
@@ -195,9 +195,9 @@ function heroSection(home, hero, figs, site, events = []) {
 <section class="hero iso" data-hero id="study" aria-labelledby="hero-title">
   <div class="hero-grid">
     <div class="hero-copy">
-      <p class="eyebrow">${esc(home.hero_eyebrow)}</p>
+      ${home.hero_eyebrow ? `<p class="eyebrow">${esc(home.hero_eyebrow)}</p>` : ""}
       <h1 id="hero-title">${headline}</h1>
-      <p class="lede">${inline(home.hero_lede)}</p>
+      ${home.hero_lede ? `<p class="lede">${inline(home.hero_lede)}</p>` : ""}
       ${heroNext(home, events)}
       ${actions ? `<div class="hero-actions">${actions}</div>` : ""}
     </div>
@@ -296,8 +296,10 @@ function eventsSection(home, events) {
       `<a class="btn prime" href="${esc(href)}">${esc(label)}<span aria-hidden="true">↗</span></a>`).join("");
     return `<li class="ev${dates.length > 1 ? " ev-series" : ""}">${sessionWhen(e, dates)}<div class="ev-main"><h4>${esc(e.title)}</h4><p>${inline(e.summary)}</p>${meta ? `<p class="ev-meta">${esc(meta)}</p>` : ""}${signupLinks ? `<div class="ev-actions">${signupLinks}</div>` : ""}${programmeLinks}${body ? `<div class="ev-body">${markdown(body)}</div>` : ""}${canRegister && e.signup ? `<a class="btn prime ev-signup" href="${esc(e.signup)}" target="_blank" rel="noopener">Sign up</a>` : ""}</div><span class="ev-kind" data-kind="${e.kind}">${e.kind}</span></li>`;
   };
-  const next = upcoming.slice(0, 3);
-  const more = upcoming.slice(3);
+  const priority = upcoming.find(e => e.data.signup || e.data.signup_links?.length);
+  if (priority) upcoming.splice(upcoming.indexOf(priority), 1);
+  const next = upcoming.slice(0, priority ? 2 : 3);
+  const more = upcoming.slice(next.length);
   const group = (title, contents) => `<div class="ev-group"><h3>${title}</h3><div>${contents}</div></div>`;
   const list = (events) => `<ol class="ev-list">${events.map(item).join("")}</ol>`;
   const disclosure = (label, events) => `<details class="ev-more"><summary>${label}<span aria-hidden="true"></span></summary>${list(events)}</details>`;
@@ -305,8 +307,11 @@ function eventsSection(home, events) {
 <section class="block events gutter" id="events" aria-labelledby="events-title">
   <div class="wrap">
     ${sectionHead("events-title", home.events_eyebrow, home.events_title, home.events_intro, vensaCredit(home.events_support_label), home.events_emphasis)}
-    ${group("Upcoming", `${next.length ? list(next) : `<p class="ev-empty">Nothing scheduled yet. New sessions appear here as soon as they are confirmed.</p>`}${more.length ? disclosure("Show more events", more) : ""}`)}
+    ${priority ? group("Registration", list([priority])) : ""}
+    ${home.events_resources ? group("Workshop", `<div class="workshop-links">${inline(home.events_resources)}</div>`) : ""}
+    ${next.length || !priority ? group("Upcoming", `${next.length ? list(next) : `<p class="ev-empty">Nothing scheduled yet. New sessions appear here as soon as they are confirmed.</p>`}${more.length ? disclosure("Show more events", more) : ""}`) : ""}
     ${past.length ? group("Past", disclosure("Show past events", past)) : ""}
+    ${home.events_follow ? `<p class="events-follow">${inline(home.events_follow)}</p>` : ""}
   </div>
 </section>`;
 }
@@ -327,10 +332,11 @@ function exhibitionSection(home, exhibits) {
     return `
 <section class="block exhibition exhibition-featured gutter" id="exhibition" aria-labelledby="exhibition-title">
   <div class="wrap">
-    ${sectionHead("exhibition-title", "Exhibition", home.exhibition_title, home.exhibition_intro, dates)}
+    ${sectionHead("exhibition-title", "Exhibitions", home.exhibition_title, home.exhibition_intro, dates)}
     <iframe class="ex-carousel" src="/ite3/?embed=carousel" title="${esc(home.exhibition_carousel_title)}" loading="lazy"></iframe>
     <nav class="ex-nav" aria-label="Exhibition links">
       <a class="ex-all" href="/ite3/#find">${esc(home.exhibition_all_label ?? "All exhibits")} <span aria-hidden="true">→</span></a>
+      ${home.exhibition_gallery ? `<a href="/chips/">${esc(home.exhibition_gallery)}</a>` : ""}
       ${home.exhibition_details_link ? `<a href="${esc(home.exhibition_details_link)}">${esc(home.exhibition_details_label ?? "Exhibition details")}</a>` : ""}
       ${home.exhibition_link ? `<a href="${esc(home.exhibition_link)}">${esc(home.exhibition_link_label ?? "Getting there")}</a>` : ""}
     </nav>

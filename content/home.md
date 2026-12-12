@@ -1,41 +1,40 @@
 ---
-hero_eyebrow: Singapore's open silicon hub
 hero_title: Anyone should be able to make a chip
 hero_emphasis: Anyone
-hero_lede: >
-  Learn how chips work, then design a circuit of your own with free, open tools.
-hero_actions:
-  - label: Try the first exercise
-    href: /workshops/chipdesign/reader/#ex1
-  - label: Explore the chip gallery
-    href: /chips/
 
 # The "Get involved" links near the end of the page.
 join_title: Get involved
 join:
   - label: Learn at your own pace
-    text: Draw a transistor, simulate a logic gate and explore a chip layout in the Tiny Tapeout workshop guide. The submission instructions apply to the 2026 workshop.
+    text: Draw a transistor, test a logic gate and see how a circuit becomes a layout.
     action: Start learning
     href: /learn/
-  - label: Teach a workshop
-    text: Use the Make Your Own Chip slides to walk a group through the exercises, one step at a time.
-    action: Find teaching materials
-    href: /workshops/
+  - label: Meet the community
+    text: Find other chip designers in Singapore, share a project or help at a workshop.
+    action: Join the community
+    href: /community/
   - label: Work with us
-    text: Tell us about a class you’d like to host or a chip project you want to share.
+    text: Bring a workshop to your school, lend equipment or share your manufacturing expertise.
     action: ops@qedenterprise.com
     href: mailto:ops@qedenterprise.com
 
 events_eyebrow: Events
-events_title: Workshops and milestones
-events_emphasis: Workshops
-events_intro: Follow [Open Silicon SG on Telegram](https://t.me/opensiliconsg) for new workshop dates and community events.
+events_title: Make Your Own Chip
+events_emphasis: Chip
+events_intro: >
+  Across 11 Tiny Tapeout workshops in Singapore, participants drew transistors,
+  tested circuits and laid out designs for a shared manufacturing run.
+events_resources: "[Explore the workshop](/workshops/) · [Read the report](/workshops/report/)"
+events_follow: "Follow [Open Silicon SG on Telegram](https://t.me/opensiliconsg) for new dates."
 events_support_label: Workshops supported by
 
 exhibition_title: In the Ether 3.0
-exhibition_intro: The Rise of Sanctuary Technologies
+exhibition_intro: >
+  Inside Open Chip Lab, visitors could test a circuit or look through the layers of a chip.
+  The online exhibition brings those experiments home.
 exhibition_dates: ArtScience Museum · 3 October–6 December 2026
-exhibition_all_label: Explore all exhibits online
+exhibition_all_label: Explore all exhibits
+exhibition_gallery: Open Chip Lab gallery
 exhibition_carousel_title: In the Ether exhibition highlights
 
 about_eyebrow: About
@@ -43,8 +42,8 @@ about_title: Making chips together
 about_emphasis: together
 about_text: >
   Open Silicon SG began with Tiny Tapeout workshops for In the Ether 3.0.
-  We bring people in Singapore together to design circuits, share what works
-  and learn how to get a chip made.
+  We bring students, makers, researchers and engineers together to design
+  chips in Singapore and share the designs so others can inspect and build on them.
 audiences:
   - name: Open silicon community
     text: Makers and enthusiasts who want to design, build and share.
@@ -87,8 +86,8 @@ hubs:
         text: Send a link to your project and a few lines about what it does.
         href: mailto:ops@qedenterprise.com?subject=Chip%20gallery
       - label: Help run a workshop
-        text: See the briefing for teaching assistants and the steps learners often need help with.
-        href: /tinytapeout-TA/
+        text: Tell us what you’d like to teach or where you could host a class.
+        href: mailto:ops@qedenterprise.com?subject=Workshop
   about:
     title: Making chips together
     intro: Open Silicon SG brings chip design into classrooms, museums and community spaces in Singapore. We use open tools so people can learn from each other’s designs.
