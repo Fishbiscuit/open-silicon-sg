@@ -7,7 +7,7 @@ import { renderReport } from './report.mjs';
 import { chipIndex, eventRoutes, renderDesigns, renderEvents, renderMyChip } from './made/pages.mjs';
 import { copy } from './made/data.mjs';
 
-export function writeHubs(directory, { publicShowcase, snippet }) {
+export function writeHubs(directory, { publicShowcase }) {
   const routes = [
     ['/learn/', 'Learn chip design', renderLearn],
     ['/explore/', 'Explore', () => renderExplore({ publicShowcase })],
@@ -25,7 +25,7 @@ export function writeHubs(directory, { publicShowcase, snippet }) {
     const target = join(directory, path);
     const html = renderPage({ title, path, body: render(), description });
     mkdirSync(target, { recursive: true });
-    writeFileSync(join(target, 'index.html'), html.replace('</body>', () => snippet + '</body>'));
+    writeFileSync(join(target, 'index.html'), html);
   }
   writeFileSync(join(directory, 'my-chip/designs.json'), chipIndex());
 }
