@@ -22,15 +22,14 @@ events_eyebrow: Events
 events_title: Make Your Own Chip
 events_emphasis: Chip
 events_intro: >
-  Across 11 Tiny Tapeout workshops in Singapore, participants drew transistors,
-  tested circuits and laid out designs for a shared manufacturing run.
+  Eleven Tiny Tapeout workshops in Singapore, from drawing a transistor to
+  sending a design to be made.
 events_resources: "[Explore the workshop](/workshops/) · [Read the report](/workshops/report/)"
 events_follow: "Follow [Open Silicon SG on Telegram](https://t.me/opensiliconsg) for new dates."
 events_support_label: Workshops supported by
 
-designs_title: What people made
+designs_title: Chip Showcase
 designs_intro: >
-  Every picture here is drawn by a chip design made for our shared runs.
   These are the makers’ own circuits, running.
 
 about_eyebrow: About

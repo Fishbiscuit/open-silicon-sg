@@ -17,27 +17,42 @@
   }, { rootMargin: "0px 0px -8% 0px", threshold: 0.12 });
   all("[data-reveal],.mk-map").forEach((el) => seen.observe(el));
 
-  // Running designs play only while they are on screen. One button stops them all.
-  const loops = all("video[data-loop]");
-  if (loops.length) {
-    let stopped = still.matches;
-    const visible = new Set();
-    const apply = (video) => { if (!stopped && visible.has(video)) video.play().catch(() => {}); else video.pause(); };
-    const watch = new IntersectionObserver((entries) => {
-      for (const { target, isIntersecting } of entries) { visible[isIntersecting ? "add" : "delete"](target); apply(target); }
-    }, { threshold: 0.35 });
-    loops.forEach((video) => watch.observe(video));
-    const buttons = all("[data-loop-toggle]");
-    const draw = () => {
-      buttons.forEach((button) => {
-        button.hidden = false;
-        button.setAttribute("aria-pressed", stopped);
-        button.lastElementChild.textContent = stopped ? button.dataset.play : button.dataset.pause;
-      });
-      loops.forEach(apply);
+  // Running designs play only while they are on screen. Each has its own button.
+  const label = (button, stopped) => {
+    button.hidden = false;
+    button.toggleAttribute("data-stopped", stopped);
+    button.setAttribute("aria-label", `${stopped ? "Play" : "Pause"}: ${button.dataset.name}`);
+  };
+  const loops = new Map(all("video[data-loop]").map((video) => [video, { stopped: still.matches, visible: false, button: video.closest("li").querySelector("[data-loop-toggle]") }]));
+  const apply = (video) => { const { stopped, visible } = loops.get(video); if (!stopped && visible) video.play().catch(() => {}); else video.pause(); };
+  const watch = new IntersectionObserver((entries) => {
+    for (const { target, isIntersecting } of entries) { loops.get(target).visible = isIntersecting; apply(target); }
+  }, { threshold: 0.35 });
+  for (const [video, loop] of loops) {
+    label(loop.button, loop.stopped);
+    loop.button.addEventListener("click", () => { loop.stopped = !loop.stopped; label(loop.button, loop.stopped); apply(video); });
+    watch.observe(video);
+  }
+
+  // Mark the part being read in the page links, and keep that link in view.
+  for (const nav of all("[data-jump]")) {
+    const head = document.querySelector(".site-head");
+    const size = () => root.style.setProperty("--head", (getComputedStyle(head).position === "sticky" ? head.offsetHeight : 0) + "px");
+    size(); addEventListener("resize", size);
+    const links = all("a", nav), parts = links.map((link) => document.getElementById(link.hash.slice(1)));
+    let now = -1, queued = false;
+    const mark = () => {
+      queued = false;
+      const line = innerHeight * .4;
+      let at = parts.findLastIndex((part) => part.getBoundingClientRect().top <= line);
+      if (at > -1 && innerHeight + scrollY >= root.scrollHeight - 4) at = parts.length - 1;
+      if (at === now) return;
+      now = at;
+      links.forEach((link, i) => i === at ? link.setAttribute("aria-current", "true") : link.removeAttribute("aria-current"));
+      nav.firstElementChild.scrollTo({ left: at > -1 ? links[at].offsetLeft - 60 : 0, behavior: still.matches ? "auto" : "smooth" });
     };
-    buttons.forEach((button) => button.addEventListener("click", () => { stopped = !stopped; draw(); }));
-    draw();
+    addEventListener("scroll", () => { if (!queued) { queued = true; requestAnimationFrame(mark); } }, { passive: true });
+    mark();
   }
 
   // One talk at a time.
@@ -70,8 +85,7 @@
     const free = () => { held = false; update(); };
     reel.querySelector("ol").addEventListener("pointerleave", free);
     reel.addEventListener("focusout", (event) => { if (!reel.contains(event.relatedTarget)) free(); });
-    button.hidden = false;
-    const draw = () => { button.setAttribute("aria-pressed", stopped); button.lastElementChild.textContent = stopped ? "Play" : "Pause"; update(); };
+    const draw = () => { label(button, stopped); update(); };
     button.addEventListener("click", () => { stopped = !stopped; held = false; draw(); });
     new IntersectionObserver(([entry]) => { near = entry.isIntersecting; update(); }, { threshold: 0.3 }).observe(reel);
     draw();

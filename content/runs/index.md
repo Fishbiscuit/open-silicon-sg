@@ -1,15 +1,15 @@
 ---
 title: When is my chip coming back?
-intro: Your design is being made on a chip shared with many others. Search for it to see where it sits and when it is due.
+intro: Find your design on the shared chip.
 answer: The chips are expected on **12 May 2027**. Shipping should begin on 9 June.
 expected: 12 May 2027
 shipping: 9 June 2027
 search_label: Project name or GitHub username
-search_hint: Try “Singapore” or your GitHub username.
-empty: Nothing matches that yet. Check the spelling, or try the name of your GitHub project.
+search_hint: Try “Singapore”.
+empty: No match. Check the spelling, or try your GitHub project name.
 checked: 2026-12-15
 source: https://tinytapeout.com/chips/
-estimate: These dates are Tiny Tapeout’s estimates and can move. Collection details are still to come.
+estimate: Dates are Tiny Tapeout’s estimates and can move. Collection details are still to come.
 # Everything up to "now" is drawn as done.
 stages:
   - name: Design submitted

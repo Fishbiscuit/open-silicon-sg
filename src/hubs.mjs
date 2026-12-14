@@ -17,7 +17,7 @@ export function writeHubs(directory, { publicShowcase, snippet }) {
     ['/community/', 'Community', renderCommunity],
     ['/about/', 'About', renderAbout],
     ['/events/', 'Workshops and events', renderEvents, copy.events.intro],
-    ['/designs/', 'What people made', renderDesigns, copy.designs.intro],
+    ['/designs/', 'Chip Showcase', renderDesigns, copy.designs.intro],
     ['/my-chip/', 'When is my chip coming back?', renderMyChip, copy.runs.intro],
     ...eventRoutes,
   ];

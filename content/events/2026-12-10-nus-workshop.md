@@ -10,6 +10,7 @@ source: https://luma.com/h4ek2fpc
 summary: Participants described circuits in code and made chips that draw moving pictures on a screen.
 public: true
 headline: Advanced digital design at NUS
+attendees: "107"
 people: [pat]
 place: NUS
 track: code

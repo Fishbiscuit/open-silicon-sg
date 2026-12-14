@@ -12,7 +12,7 @@ footer_support_label: Supported by
 nav:
   - label: Workshops and events
     href: /events/
-  - label: What people made
+  - label: Chip Showcase
     href: /designs/
   - label: Find my chip
     href: /my-chip/

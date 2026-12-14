@@ -9,6 +9,7 @@ source: https://tinytapeout.github.io/tinytapeout-gf-26g/shuttle_index.json
 summary: Students worked through their own designs with help at the table.
 public: true
 headline: Working on designs at SUTD
+attendees: "25"
 people: [pat]
 place: SUTD
 track: first

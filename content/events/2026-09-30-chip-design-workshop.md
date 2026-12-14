@@ -7,6 +7,7 @@ with: [Tiny Tapeout]
 summary: Participants and teaching assistants from the second session continued into the November run.
 public: true
 headline: Chip design at SUTD
+attendees: "50"
 people: [matt]
 place: SUTD
 track: first

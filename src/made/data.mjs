@@ -12,8 +12,8 @@ const MEDIA = join(process.env.RELEASE_ASSET_ROOT ?? join(ROOT, 'assets'), 'even
 
 export const EVENT_SCHEMA = {
   title: 'string', kind: 'workshop|talk|symposium|showcase|milestone', start: 'date', end: 'date?', confirmed: 'boolean', window: 'string?', time: 'string?', venue: 'string?', with: 'list?', audience: 'list?', level: 'beginner|intermediate|advanced|all?', signup: 'url?', signup_links: 'list?', programme: 'map?', summary: 'text', public: 'boolean?', source: 'string?',
-  // The event's own page: its heading, short place name, teaching track, shared chip run, photos, videos and who taught.
-  headline: 'string?', place: 'string?', dates: 'string?', track: 'string?', run: 'string?', photos: 'list?', videos: 'list?', people: 'list?',
+  // The event's own page: its heading, how many came, short place name, teaching track, shared chip run, photos, videos and who taught.
+  headline: 'string?', attendees: 'string?', place: 'string?', dates: 'string?', track: 'string?', run: 'string?', photos: 'list?', videos: 'list?', people: 'list?',
 };
 
 const DAY = { timeZone: 'UTC' };
@@ -70,6 +70,12 @@ function featured(list) {
   });
 }
 export const designs = { screen: featured(copy.designs.screen), metal: featured(copy.designs.metal), more: featured(copy.designs.more) };
+
+const described = new Map(Object.values(designs).flat().map(d => [d.id, d]));
+export const best = copy.designs.best.map(id => {
+  if (!described.has(id)) throw new ContentError('content/designs/index.md: describe ' + id + ' before listing it as a highlight');
+  return described.get(id);
+});
 
 const all = collection(content('events'), EVENT_SCHEMA).filter(({ data }) => data.public !== false && data.headline);
 export const pages = all.map(({ data, slug, file }) => {

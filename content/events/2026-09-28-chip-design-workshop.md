@@ -9,6 +9,7 @@ with: [Tiny Tapeout]
 summary: Participants designed a chip with open tools for In the Ether 3.
 public: true
 headline: Our first chip workshop
+attendees: "20"
 people: [matt]
 place: Midland House
 track: first

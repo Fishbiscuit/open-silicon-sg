@@ -10,6 +10,7 @@ source: https://www.marinabaysands.com/museum/programmes/in-the-ether.html
 summary: A hands-on workshop in designing and testing a digital circuit on a laptop.
 public: true
 headline: Make Your Own Chip at ArtScience Museum
+attendees: "45"
 people: [pat]
 place: ArtScience Museum
 track: first

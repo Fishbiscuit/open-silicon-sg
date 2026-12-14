@@ -1,6 +1,6 @@
 // Pieces shared by the home page, the event pages, the designs page and the chip lookup.
 import { esc } from '../lib.mjs';
-import { copy, people, runs, designLink, longDate, dayMonth, picture } from './data.mjs';
+import { also, copy, people, runs, designLink, longDate, dayMonth, picture } from './data.mjs';
 
 export const arrow = '<span class="os-arrow" aria-hidden="true">→</span>';
 
@@ -32,19 +32,30 @@ export function chipSearch(id) {
     <div><input id="${id}" name="q" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><button type="submit">Find my chip</button></div></form>`;
 }
 
-export const loopToggle = () => `<button type="button" class="mk-toggle" data-loop-toggle data-pause="${esc(copy.designs.pause)}" data-play="${esc(copy.designs.play)}" hidden><i aria-hidden="true"></i><span>${esc(copy.designs.pause)}</span></button>`;
+// A running picture with its own play button in the corner.
+const loop = ({ src, poster, width, height, label }) => [`<video muted loop playsinline preload="none" poster="${poster}" width="${width}" height="${height}" data-loop aria-label="${esc(label)}"><source src="${src}" type="video/mp4"></video>`,
+  `<button type="button" class="mk-toggle" data-loop-toggle data-name="${esc(label)}" hidden><i aria-hidden="true"></i></button>`];
+
+// One event: its picture, its date and where it was.
+export const tile = ({ href, media, date, title, detail = '', map = false }) => `<li class="mk-event" data-reveal><a href="${esc(href)}"><div class="mk-photo${map ? ' mk-photo-map' : ''}">${media}${arrow}</div>
+    <div class="mk-event-text">${date}<h3>${esc(title)}</h3>${detail ? `<p>${detail}</p>` : ''}</div></a></li>`;
+
+export const alsoTiles = () => `<ol class="mk-events mk-also">${also.map(item => tile({ href: item.href, media: item.photo ? photoImg(item.photo, { sizes: '(max-width:720px) 92vw, 32vw' }) : '', date: `<span class="mk-when">${esc(item.when)}</span>`, title: item.title })).join('')}</ol>`;
 
 export function screenCard(design, { level = 'h3' } = {}) {
-  const media = design.video
-    ? `<video muted loop playsinline preload="none" poster="${design.still.src}" width="480" height="360" data-loop aria-label="${esc(design.title)} running"><source src="${design.video}" type="video/mp4"></video>`
-    : design.still ? `<img src="${design.still.src}" width="${design.still.width}" height="${design.still.height}" alt="Layout of ${esc(design.title)}" loading="lazy" decoding="async">` : '';
-  return `<li class="mk-design"><a href="${designLink(design)}">${media}<span class="mk-cap"><${level}>${esc(design.title)}</${level}><span class="mk-maker">${esc(design.maker)}</span></span></a><p>${esc(design.text)}</p></li>`;
+  const [media, toggle] = design.video
+    ? loop({ src: design.video, poster: design.still.src, width: 480, height: 360, label: design.title })
+    : design.still ? [`<img src="${design.still.src}" width="${design.still.width}" height="${design.still.height}" alt="Layout of ${esc(design.title)}" loading="lazy" decoding="async">`, ''] : ['', ''];
+  return `<li class="mk-design"><a href="${designLink(design)}">${media}<span class="mk-cap"><${level}>${esc(design.title)}</${level}><span class="mk-maker">${esc(design.maker)}</span></span></a>${toggle}<p>${esc(design.text)}</p></li>`;
 }
 
 // The people who taught, moving, with a link to every session they led.
-export const peopleCards = () => `<ul class="mk-people">${people.map(person => `<li data-reveal>${person.video ? `<video muted loop playsinline preload="none" poster="${person.video.poster.src}" width="${person.video.poster.width}" height="${person.video.poster.height}" data-loop aria-label="${esc(person.video.alt)}"><source src="${person.video.src}" type="video/mp4"></video>` : ''}
-    <h3>${esc(person.name)}</h3><p class="mk-when">${esc(person.role)}</p><p>${esc(person.text)}</p>
+export const peopleCards = () => `<ul class="mk-people">${people.map(person => `<li data-reveal>${person.video ? loop({ src: person.video.src, poster: person.video.poster.src, width: person.video.poster.width, height: person.video.poster.height, label: person.video.alt }).join('') : ''}
+    <div class="mk-name"><h3>${esc(person.name)}</h3><a href="${esc(person.linkedin)}" aria-label="${esc(person.name)} on LinkedIn">LinkedIn <span aria-hidden="true">↗</span></a></div><p class="mk-when">${esc(person.role)}</p><p>${esc(person.text)}</p>
     <ul>${person.sessions.map(event => `<li><a href="${event.path}" aria-label="${dayMonth(event.start)}, ${esc(event.place)}">${dayMonth(event.start).replace(/(\d+ \w{3})\w*/, '$1')}</a></li>`).join('')}</ul></li>`).join('')}</ul>`;
+
+// Links to the parts of a long page. They stay in reach while it scrolls.
+export const jump = items => `<nav class="mk-jump" aria-label="On this page" data-jump><ul>${items.filter(Boolean).map(([id, name]) => `<li><a href="#${id}">${esc(name)}</a></li>`).join('')}</ul></nav>`;
 
 export const when = event => event.dates ?? dayMonth(event.start);
 export { longDate, dayMonth };
