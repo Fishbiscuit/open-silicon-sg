@@ -14,6 +14,8 @@ const html = readFileSync('out/site-preview.html','utf8').replace('</body>',snip
 mkdirSync('public',{recursive:true});writeFileSync('public/index.html',html);
 cpSync('out/home-motion.js', 'public/home-motion.js');
 cpSync('out/fab-motion.js', 'public/fab-motion.js');
+cpSync('src/made/made.js', 'public/made.js');
+cpSync(join(process.env.RELEASE_ASSET_ROOT, 'events'), 'public/media', { recursive: true });
 cpSync(join(process.env.RELEASE_ASSET_ROOT, 'assets', 'ABC-Areal.woff2'), 'public/ABC-Areal.woff2');
 cpSync('assets/social-card.png', 'public/social-card.png');
 cpSync('src/vensa-credit.css', 'public/vensa-credit.css');

@@ -8,7 +8,9 @@ stops with the file name and the problem if something is wrong.
 |---|---|
 | Site name, short mark (the SG / Si tile), menu, footer | `site.md` |
 | Home page: headline, introduction, section titles, the exhibition's dates and area cards, who the hub is for. Optional: `hero_next_label` shows the next event with a sign-up link under the introduction (taken from `events/`), `hero_actions` provides the primary links, and `join` lists the "Get involved" links near the footer. | `home.md` |
-| Add or change a workshop or event. Sessions with the same title, place, time, summary and sign-up link share a row that lists their dates. Past sessions omit registration buttons automatically at build time. Use summaries suitable for the archive. | `events/` (copy `events/_template.md`) |
+| Add or change a workshop or event. A `headline` gives it its own page under `/events/`. `place` is the short name on cards, `track` picks the teaching steps in `events/index.md`, `run` names its shared chip `photos` and `videos` list media from the asset bundle and `people` names who taught, from `events/index.md`. Use summaries suitable for the archive. | `events/` (copy `events/_template.md`) |
+| Change what people made, or which designs appear on the home page (`home: true`). | `designs/index.md` |
+| Change when chips are due back, the stages or the shared chips. | `runs/index.md` |
 | Opening sequence: captions for each object, the open chip, final line. Optional: `floorplan_labels` names the parts of each chip, `open_layers` names the four sheets of the signed project, `scrub_label` adds the slider under the opening, and `flip_hint` is the note shown when a circuit's inputs can be tapped. | `hero.md` |
 | "Why open silicon": intro and the nine steps. Each step stays up longer the longer its text is. | `fab.md` |
 | Exhibit cards | `exhibits/` (copy `exhibits/_template.md`). These show only if `exhibition_carousel_title` is removed from `home.md`; otherwise the page shows the companion's embedded carousel. |

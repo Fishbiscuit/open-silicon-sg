@@ -7,7 +7,7 @@ test.beforeEach(async ({ context, baseURL }) => {
     ? route.continue() : route.abort());
 });
 
-for (const path of ['/', '/learn/', '/chips/', '/workshops/', '/workshops/report/', '/explore/', '/community/', '/about/', '/ite3/']) {
+for (const path of ['/', '/learn/', '/chips/', '/workshops/', '/workshops/report/', '/explore/', '/community/', '/about/', '/events/', '/events/2026-12-10-nus-workshop/', '/designs/', '/my-chip/', '/ite3/']) {
   test('layout ' + path, async ({ page }) => {
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
@@ -73,13 +73,19 @@ test('the opening stays clean and all three section icons work', async ({ page }
   await expect(page.locator('.hero-copy > *')).toHaveCount(1);
   const links = page.locator('.site-nav a');
   await expect(links).toHaveCount(3);
-  for (const [index, id] of ['events','exhibition','about'].entries()) {
+  for (const [index, path] of ['/events/', '/designs/', '/my-chip/'].entries()) {
     const link = links.nth(index);
     await expect(link.locator('svg')).toBeVisible();
     const bounds = await link.boundingBox();
     expect(bounds.height).toBeGreaterThanOrEqual(44);
     expect(bounds.width).toBeGreaterThanOrEqual(44);
     await link.click();
+    await expect(page).toHaveURL(new RegExp(path + '$'));
+    await page.goto('/');
+  }
+  // Links shared before the pages existed still reach their part of the home page.
+  for (const id of ['events', 'exhibition', 'about']) {
+    await page.goto('/#' + id);
     await expect(page.locator('#' + id)).toBeInViewport();
   }
 });

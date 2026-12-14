@@ -28,14 +28,10 @@ events_resources: "[Explore the workshop](/workshops/) · [Read the report](/wor
 events_follow: "Follow [Open Silicon SG on Telegram](https://t.me/opensiliconsg) for new dates."
 events_support_label: Workshops supported by
 
-exhibition_title: In the Ether 3.0
-exhibition_intro: >
-  Inside Open Chip Lab, visitors could test a circuit or look through the layers of a chip.
-  The online exhibition brings those experiments home.
-exhibition_dates: ArtScience Museum · 3 October–6 December 2026
-exhibition_all_label: Explore all exhibits
-exhibition_gallery: Open Chip Lab gallery
-exhibition_carousel_title: In the Ether exhibition highlights
+designs_title: What people made
+designs_intro: >
+  Every picture here is drawn by a chip design made for our shared runs.
+  These are the makers’ own circuits, running.
 
 about_eyebrow: About
 about_title: Making chips together
@@ -81,7 +77,7 @@ hubs:
     links:
       - label: Events and workshops
         text: Find upcoming dates and explore past sessions.
-        href: /#events
+        href: /events/
       - label: Share a design
         text: Send a link to your project and a few lines about what it does.
         href: mailto:ops@qedenterprise.com?subject=Chip%20gallery

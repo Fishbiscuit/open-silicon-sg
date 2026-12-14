@@ -31,7 +31,7 @@ export function renderWorkshops() {
   const doc = copy('workshops');
   const d = doc.data;
   const actions = `<a class="os-primary" href="${esc(d.resources[0].href)}">${esc(d.primary)} →</a>
-    <a class="os-link" href="/#events">${esc(d.secondary)}</a>`;
+    <a class="os-link" href="/events/">${esc(d.secondary)}</a>`;
   const board = `<figure class="lesson-board"><a href="/workshops/chipdesign/present/#/board-magnifier">
     <img src="/workshops/chipdesign/assets/workshop-board/whole.webp" width="900" height="620" alt="${esc(d.alt)}">
     <span>${esc(d.caption)} →</span></a></figure>`;
@@ -39,7 +39,7 @@ export function renderWorkshops() {
     <section><h2>${esc(d.materials)}</h2><ul class="lesson-rows">${rows(doc, d.resources)}</ul></section>
     <section class="lesson-end"><div><h2>${esc(d.access)}</h2><p>${esc(d.offline)}</p>
     <a href="/learn/">${esc(d.path)} →</a></div><div><h2>${esc(d.archive)}</h2>
-    <a href="/workshops/report/">${esc(d.report)} →</a><a href="/#events">${esc(d.events)} →</a></div></section>`);
+    <a href="/workshops/report/">${esc(d.report)} →</a><a href="/events/">${esc(d.events)} →</a></div></section>`);
 }
 
 function lab(d) {

@@ -19,9 +19,9 @@ function wordmark(site, path) {
 }
 
 const sectionIcons = {
-  "/#events": '<rect x="3.5" y="5.5" width="17" height="15" rx="2"/><path d="M7.5 3.5v4m9-4v4m-13 3h17m-12 5h2m3 0h2"/>',
-  "/#exhibition": '<path d="M3.5 8.5 12 4l8.5 4.5v2h-17zm2.5 2v7m4-7v7m4-7v7m4-7v7M4 17.5h16m-17 3h18"/>',
-  "/#about": '<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5m0-8h.01"/>',
+  "/events/": '<rect x="3.5" y="5.5" width="17" height="15" rx="2"/><path d="M7.5 3.5v4m9-4v4m-13 3h17m-12 5h2m3 0h2"/>',
+  "/designs/": '<rect x="3.5" y="4.5" width="17" height="12" rx="1.5"/><path d="M8 20h8m-9.500-6.500 3.500-4 3 3 2-2 2.500 3"/>',
+  "/my-chip/": '<rect x="6.5" y="6.5" width="11" height="11" rx="1"/><path d="M9.500 6.500v-3m5 3v-3m-5 17v-3m5 3v-3m-8-8h-3m3 5h-3m17-5h-3m3 5h-3M10.500 12l1.200 1.200 2-2.400"/>',
 };
 
 function navigationLinks(items, path, icons = {}) {

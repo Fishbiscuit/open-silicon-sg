@@ -9,4 +9,19 @@ signup: https://marinabaysands.jotform.com/262929329001961
 source: https://marinabaysands.jotform.com/262929329001961
 summary: A hands-on workshop in designing and testing a digital circuit on a laptop.
 public: true
+headline: Make Your Own Chip at ArtScience Museum
+place: ArtScience Museum
+track: first
+run: ttgf26f
+photos:
+  - src: 2026-12-06-1
+    alt: A facilitator walks the room through submitting a design
+  - src: 2026-12-06-2
+    alt: Participants work at their tables with the exercise on screen
+  - src: 2026-12-06-3
+    alt: A facilitator speaks at the front of the room
+  - src: 2026-12-06-4
+    alt: Participants and facilitators together after the last museum workshop
+  - src: 2026-12-06-5
+    alt: The local facilitators who ran the last session
 ---

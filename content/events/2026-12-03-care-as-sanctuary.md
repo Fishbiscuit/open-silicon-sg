@@ -64,4 +64,48 @@ programme:
           hours: 15:20–16:00
         - subject: Care as Sanctuary · Audrey Tang
           hours: 16:00–16:30
+headline: Sanctuary as Care
+dates: 3–4 December
+place: ArtScience Museum lobby
+photos:
+  - src: 2026-12-03-7
+    alt: The closing panel beneath the Sanctuary as Care title on the big screen
+    focus: 12%
+  - src: 2026-12-03-8
+    alt: A speaker at a microscope, with its view on the big screen
+  - src: 2026-12-03-9
+    alt: Pat Deegan of Tiny Tapeout speaks in front of a chip layout
+  - src: 2026-12-03-10
+    alt: Pat Deegan beneath the map of a shared chip
+  - src: 2026-12-03-12
+    alt: The audience looks at a chip layout on the big screen
+  - src: 2026-12-03-11
+    alt: A talk on the first afternoon
+  - src: 2026-12-03-5
+    alt: A visitor wearing a headset that reads brain signals
+  - src: 2026-12-03-17
+    alt: Conversation over an open hardware project
+  - src: 2026-12-03-20
+    alt: A visitor tries a device at a demonstration table
+  - src: 2026-12-03-16
+    alt: Two speakers show a pocket device from the stage
+  - src: 2026-12-03-14
+    alt: A speaker presents writing in Tibetan script
+  - src: 2026-12-03-15
+    alt: Two speakers on stage with a laptop demonstration
+  - src: 2026-12-03-3
+    alt: Visitors around a demonstration table
+  - src: 2026-12-03-18
+    alt: A red wagon in front of a city map and screen
+  - src: 2026-12-03-2
+    alt: Participants sort ideas on sticky notes around a table
+  - src: 2026-12-03-13
+    alt: A group presents the ideas from its table
+  - src: 2026-12-03-19
+    alt: Four speakers on the closing panel
+  - src: 2026-12-03-1
+    alt: A talk in the glass-walled lobby of ArtScience Museum
+videos:
+  - src: 2026-12-03-1
+    alt: Zooming into an open chip on the museum’s big screen
 ---

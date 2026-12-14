@@ -1,0 +1,164 @@
+// Motion and lookup for the workshop, design and chip pages. Everything here is
+// an addition: the pages read in full without it.
+(() => {
+  const root = document.documentElement;
+  const still = matchMedia("(prefers-reduced-motion: reduce)");
+  const all = (selector, from = document) => [...from.querySelectorAll(selector)];
+  root.classList.add("mk-js");
+
+  // Cards, drawings and chip maps play once, when they come into view.
+  const seen = new IntersectionObserver((entries) => {
+    let order = 0;
+    for (const entry of entries) if (entry.isIntersecting) {
+      entry.target.style.setProperty("--d", order++);
+      entry.target.classList.add("seen");
+      seen.unobserve(entry.target);
+    }
+  }, { rootMargin: "0px 0px -8% 0px", threshold: 0.12 });
+  all("[data-reveal],.mk-map").forEach((el) => seen.observe(el));
+
+  // Running designs play only while they are on screen. One button stops them all.
+  const loops = all("video[data-loop]");
+  if (loops.length) {
+    let stopped = still.matches;
+    const visible = new Set();
+    const apply = (video) => { if (!stopped && visible.has(video)) video.play().catch(() => {}); else video.pause(); };
+    const watch = new IntersectionObserver((entries) => {
+      for (const { target, isIntersecting } of entries) { visible[isIntersecting ? "add" : "delete"](target); apply(target); }
+    }, { threshold: 0.35 });
+    loops.forEach((video) => watch.observe(video));
+    const buttons = all("[data-loop-toggle]");
+    const draw = () => {
+      buttons.forEach((button) => {
+        button.hidden = false;
+        button.setAttribute("aria-pressed", stopped);
+        button.lastElementChild.textContent = stopped ? button.dataset.play : button.dataset.pause;
+      });
+      loops.forEach(apply);
+    };
+    buttons.forEach((button) => button.addEventListener("click", () => { stopped = !stopped; draw(); }));
+    draw();
+  }
+
+  // One talk at a time.
+  const talks = all(".mk-watch video");
+  talks.forEach((video) => video.addEventListener("play", () => talks.forEach((other) => { if (other !== video) other.pause(); })));
+
+  // The home page walks through the workshops. Pointing at a date shows its photo.
+  for (const reel of all("[data-reel]")) {
+    const rows = all("ol>li", reel), photos = all(".mk-reel-photos>a", reel), button = reel.querySelector("[data-reel-toggle]");
+    let at = 0, stopped = still.matches, near = false, held = false, left = 5000, since = 0, timer = 0;
+    const show = (i) => {
+      at = i;
+      rows.forEach((row, n) => row.toggleAttribute("data-on", n === i));
+      photos.forEach((photo, n) => photo.toggleAttribute("data-on", n === i));
+      left = 5000;
+    };
+    const update = () => {
+      clearTimeout(timer);
+      if (since) { left = Math.max(300, left - (performance.now() - since)); since = 0; }
+      const go = near && !stopped && !held;
+      reel.classList.toggle("running", !stopped);
+      reel.classList.toggle("held", !go);
+      if (go) { since = performance.now(); timer = setTimeout(() => { since = 0; show((at + 1) % rows.length); update(); }, left); }
+    };
+    rows.forEach((row, i) => {
+      const pick = () => { if (i !== at) { since = 0; show(i); } held = true; update(); };
+      row.addEventListener("pointerenter", (event) => { if (event.pointerType === "mouse") pick(); });
+      row.addEventListener("focusin", pick);
+    });
+    const free = () => { held = false; update(); };
+    reel.querySelector("ol").addEventListener("pointerleave", free);
+    reel.addEventListener("focusout", (event) => { if (!reel.contains(event.relatedTarget)) free(); });
+    button.hidden = false;
+    const draw = () => { button.setAttribute("aria-pressed", stopped); button.lastElementChild.textContent = stopped ? "Play" : "Pause"; update(); };
+    button.addEventListener("click", () => { stopped = !stopped; held = false; draw(); });
+    new IntersectionObserver(([entry]) => { near = entry.isIntersecting; update(); }, { threshold: 0.3 }).observe(reel);
+    draw();
+  }
+
+  // Photos open in place, with arrow keys and swipes to move along.
+  for (const viewer of all(".mk-viewer")) {
+    const links = all("[data-photo]"), image = viewer.querySelector("img"), caption = viewer.querySelector("p");
+    let at = 0, startX = 0;
+    const show = (i) => {
+      at = (i + links.length) % links.length;
+      image.src = links[at].href;
+      image.alt = caption.textContent = links[at].querySelector("img").alt;
+    };
+    links.forEach((link, i) => link.addEventListener("click", (event) => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+      event.preventDefault(); show(i); viewer.showModal();
+    }));
+    all("[data-step]", viewer).forEach((button) => { button.hidden = links.length < 2; button.addEventListener("click", () => show(at + Number(button.dataset.step))); });
+    viewer.querySelector("[data-close]").addEventListener("click", () => viewer.close());
+    viewer.addEventListener("click", (event) => { if (event.target === viewer) viewer.close(); });
+    viewer.addEventListener("keydown", (event) => { const step = { ArrowLeft: -1, ArrowRight: 1 }[event.key]; if (step) show(at + step); });
+    viewer.addEventListener("pointerdown", (event) => { startX = event.clientX; });
+    viewer.addEventListener("pointerup", (event) => { const moved = event.clientX - startX; if (event.pointerType !== "mouse" && Math.abs(moved) > 48) show(at - Math.sign(moved)); });
+    viewer.addEventListener("close", () => links[at].focus());
+  }
+
+  // Chip lookup. Other pages pass the words along in the address after the #.
+  const found = document.querySelector(".mk-found");
+  for (const form of all("[data-chip-search]")) form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const words = form.elements.q.value.trim();
+    if (!found) location.href = "/my-chip/#q=" + encodeURIComponent(words);
+    else { const next = "#q=" + encodeURIComponent(words); if (location.hash === next) route(); else location.hash = next; }
+  });
+  let index;
+  const load = () => index ??= fetch("/my-chip/designs.json").then((response) => response.json()).then((runs) =>
+    runs.flatMap((run) => run.designs.map(([id, title, maker, address, x, y, w, h]) => ({ run, id, title, maker, address, x, y, w, h }))));
+  const el = (tag, text, parent, attrs = {}) => { const node = document.createElement(tag); if (text) node.textContent = text; Object.assign(node, attrs); parent?.append(node); return node; };
+  const plain = (text) => text.toLowerCase().normalize("NFKD").replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+
+  function card(design) {
+    found.replaceChildren();
+    const box = el("div", "", found, { className: "mk-card" }), words = el("div", "", box);
+    el("h3", design.title, words);
+    const facts = el("dl", "", words);
+    for (const [name, value] of [["Made by", design.maker], ["Shared chip", design.run.name], ["Project number", design.address], ["Now", "Being made"], ["Chips expected", design.run.expected], ["Shipping begins", design.run.shipping]]) { el("dt", name, facts); el("dd", String(value), facts); }
+    el("a", "Open this design on Tiny Tapeout", words, { href: `https://tinytapeout.com/chips/${design.run.id}/${design.id}` });
+    const source = document.querySelector(`[data-run="${design.run.id}"] .mk-map`);
+    if (source) {
+      const map = source.cloneNode(true), ns = "http://www.w3.org/2000/svg";
+      map.classList.remove("seen");
+      map.setAttribute("aria-label", `${design.title}, on the layout of ${design.run.name}`);
+      const mask = map.querySelector("mask"); mask.id = "m-found"; map.querySelector(".mk-veil").setAttribute("mask", "url(#m-found)");
+      for (const group of all(".mk-holes,.mk-tiles", map)) {
+        const rect = document.createElementNS(ns, "rect");
+        for (const [name, value] of [["x", design.x * 132], ["y", design.y * 62], ["width", design.w * 132], ["height", design.h * 62]]) rect.setAttribute(name, value);
+        rect.style.setProperty("--i", 12); group.replaceChildren(rect);
+      }
+      box.append(map); map.getBoundingClientRect(); seen.observe(map);
+    }
+  }
+  async function route() {
+    if (!found) return;
+    const hash = decodeURIComponent(location.hash.slice(1));
+    if (!hash) return found.replaceChildren();
+    const designs = await load();
+    if (!hash.startsWith("q=")) {
+      const design = designs.find((d) => `${d.run.id}/${d.id}` === hash);
+      if (design) { card(design); found.scrollIntoView({ block: "center", behavior: still.matches ? "auto" : "smooth" }); }
+      return;
+    }
+    const words = hash.slice(2), query = plain(words);
+    document.getElementById("q").value = words;
+    const matches = query ? designs.filter((d) => plain(`${d.title} ${d.maker}`).includes(query) || plain(d.maker).replaceAll(" ", "").includes(query.replaceAll(" ", ""))) : [];
+    if (matches.length === 1) return card(matches[0]);
+    found.replaceChildren();
+    if (!matches.length) { el("p", found.dataset.empty, found); return; }
+    el("p", `${matches.length} designs match. Choose yours.`, found).style.marginBottom = "12px";
+    const list = el("ul", "", found);
+    for (const design of matches.slice(0, 40)) {
+      const button = el("button", "", el("li", "", list), { type: "button" });
+      el("b", design.title, button); el("span", design.maker, button); el("span", design.run.name, button);
+      button.addEventListener("click", () => { location.hash = `${design.run.id}/${design.id}`; });
+    }
+    if (matches.length > 40) el("p", "Showing the first 40. Add another word to narrow it down.", found);
+  }
+  addEventListener("hashchange", route);
+  route();
+})();

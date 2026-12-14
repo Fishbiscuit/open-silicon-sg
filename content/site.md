@@ -10,12 +10,12 @@ social_image_alt: Open Silicon Singapore. Anyone should be able to make a chip. 
 github: https://github.com/Fishbiscuit/open-silicon-sg
 footer_support_label: Supported by
 nav:
-  - label: Events
-    href: /#events
-  - label: Exhibitions
-    href: /#exhibition
-  - label: About
-    href: /#about
+  - label: Workshops and events
+    href: /events/
+  - label: What people made
+    href: /designs/
+  - label: Find my chip
+    href: /my-chip/
 skip_label: Skip to content
 footer_links:
   - label: Workshops
