@@ -29,8 +29,6 @@ events_follow: "Follow [Open Silicon SG on Telegram](https://t.me/opensiliconsg)
 events_support_label: Workshops supported by
 
 designs_title: Chip Showcase
-designs_intro: >
-  These are the makers’ own circuits, running.
 
 about_eyebrow: About
 about_title: Making chips together

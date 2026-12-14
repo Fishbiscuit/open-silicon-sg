@@ -24,7 +24,7 @@ import { markSvg, faviconLink } from "./mark.mjs";
 import { endScene } from "./figures/endcard.mjs";
 import { openChipScene } from "./figures/openchip.mjs";
 import { EVENT_SCHEMA } from "./made/data.mjs";
-import { workshopsSection, designsSection, returnSection } from "./made/home.mjs";
+import { workshopsSection, designsSection } from "./made/home.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, "..");
@@ -46,7 +46,7 @@ const S = {
   home: {
     hero_eyebrow: "string?", hero_title: "string", hero_emphasis: "string?", hero_lede: "text?", hero_actions: "list?", hero_next_label: "string?", hero_next_all: "string?", join_title: "string?", join: "list?",
     events_eyebrow: "string?", events_title: "string", events_emphasis: "string?", events_intro: "text?", events_resources: "text?", events_follow: "text?", events_support_label: "string?",
-    designs_title: "string", designs_intro: "text",
+    designs_title: "string",
     hubs: "map?", about_eyebrow: "string?", about_title: "string", about_emphasis: "string?", about_text: "text", audiences: "list?",
   },
   hero: { readout: "string?", scrub_label: "string?", flip_hint: "string?", open_title: "string?", open_label: "string?", open: "text?", open_layers: "list?", floorplan_labels: "map?", crystal_title: "string?", crystal: "text?", finale_title: "string", finale: "text", end_line: "string?", summary: "text", objects: "list" },
@@ -432,7 +432,6 @@ ${heroSection(C.home, C.hero, figs, C.site, C.events)}
 ${fab.html}
 ${workshopsSection(C.home, vensaCredit(C.home.events_support_label))}
 ${designsSection(C.home)}
-${returnSection()}
 ${aboutSection(C.home)}
 ${joinSection(C.home)}
 </main>

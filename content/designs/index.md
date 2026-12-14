@@ -22,34 +22,27 @@ screen:
   - run: ttgf26g
     id: tt_um_jack065_sg_flag
     text: The folds and shading shift as the wind gusts.
-    home: true
   - run: ttgf26g
     id: tt_um_papermango5_snowy_mountain_town
     text: A winter sunrise, lit houses and falling snow.
-    home: true
   - run: ttgf26g
     id: tt_um_ashertan256_octopus
     text: Swims across the sea and bobs with the water.
-    home: true
   - run: ttgf26g
     id: tt_um_vga_3d_tunnel
     title: 3D tunnel and synthesiser
     text: An endless flight, with a synthesiser on the same tile.
-    home: true
   - run: ttgf26g
     id: tt_um_browncat9_digitaldna
     title: Digital DNA
     text: A turning helix that doubles as a 16-step synthesiser.
-    home: true
   - run: ttgf26g
     id: tt_um_astrap1_tinytape_checkers
     text: An arcade scene that plays itself.
-    home: true
   - run: ttgf26g
     id: tt_um_NandhithaShree_sunset
     title: Sunset
     text: A striped sun, purple mountains and drifting clouds.
-    home: true
   - run: ttgf26f
     id: tt_um_dulanja33_dino
     text: Press a button to jump.
@@ -70,7 +63,6 @@ metal:
   - run: ttgf26g
     id: tt_um_saadcaffeine_sg_mrt_map
     text: Each line has a resistance you can measure end to end.
-    home: true
   - run: ttgf26g
     id: tt_um_dice
     text: Press to roll. Two dice are drawn in the top metal layer.

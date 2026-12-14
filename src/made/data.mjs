@@ -61,7 +61,7 @@ export const designsFrom = event => (runs.get(event.run)?.designs ?? [])
 function featured(list) {
   return list.map(item => {
     const file = 'content/designs/index.md, ' + item.id;
-    check({ file, data: item }, { run: 'string', id: 'string', title: 'string?', text: 'text', home: 'boolean?' });
+    check({ file, data: item }, { run: 'string', id: 'string', title: 'string?', text: 'text' });
     const design = runs.get(item.run)?.designs.find(d => d.id === item.id);
     if (!design) throw new ContentError(file + ': not on that run');
     const still = picture(`designs/${item.id}.webp`);
