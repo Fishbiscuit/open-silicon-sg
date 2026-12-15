@@ -25,4 +25,7 @@ photos:
     alt: Participants and facilitators together after the last museum workshop
   - src: 2026-12-06-5
     alt: The local facilitators who ran the last session
+videos:
+  - src: 2026-12-06-1
+    alt: Participants and facilitators cheer together at ArtScience Museum
 ---
