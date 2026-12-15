@@ -35,7 +35,7 @@ function projectCard(p) {
   const switches = p.inputs.map(weight => `<button type="button" data-weight="${weight}" aria-pressed="false">${p.id === "shift" ? esc(copy.input) + " 0" : weight}</button>`).join("");
   return `<article id="${p.id}" data-design="${p.id}" data-logic="${esc(p.logic)}">
     <h2>${esc(p.title)}</h2>
-    <p class="cg-maker">${esc(p.makers.join(", "))} · ${esc(copy.address)} ${p.address}</p>
+    <p class="cg-maker">${esc(p.makers.join(", "))}, ${esc(copy.address)} ${p.address}</p>
     <p>${esc(p.prompt)}</p>
     <div class="cg-console">
       <div>
@@ -48,7 +48,7 @@ function projectCard(p) {
     <div class="cg-links">
       <a href="${esc(p.layout)}">${esc(copy.layout)} ↗</a>
       <a href="${esc(p.verilog)}">${esc(copy.source)} ↗</a>
-      <a href="${esc(p.companion)}">${esc(copy.explore)} →</a>
+      <a href="${esc(p.companion)}">${esc(copy.explore)}</a>
     </div>
   </article>`;
 }

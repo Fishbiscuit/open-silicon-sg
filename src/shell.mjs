@@ -91,7 +91,7 @@ function artwork(name) {
   const exhibit = content("exhibits/" + file);
   if (exhibit.public !== true) return network();
   return `<figure><img src="/ite3/editorial-root-${name}-cutout.webp" alt="${esc(exhibit.title)}" decoding="async">
-    <figcaption>${esc(exhibit.title)} · ${esc(exhibit.makers.join(", "))}</figcaption></figure>`;
+    <figcaption>${esc(exhibit.title)}<br>${esc(exhibit.makers.join(", "))}</figcaption></figure>`;
 }
 
 function hub(name, publicShowcase = false) {
@@ -103,13 +103,13 @@ function hub(name, publicShowcase = false) {
   const links = data.links.filter(link => publicShowcase || link.href !== programmePath).map(link => {
     check({ file, data: link }, { label: "string", text: "text", href: "string" });
     if (!/^(?:https:\/\/|\/(?![\/\\])|mailto:)/.test(link.href)) throw new ContentError(file + ": invalid link");
-    return `<li><a href="${esc(link.href)}"><strong>${esc(link.label)}</strong><span class="os-description">${esc(link.text)}</span><span class="os-arrow" aria-hidden="true">${link.href.startsWith("/") ? "→" : "↗"}</span></a></li>`;
+    return `<li><a href="${esc(link.href)}"><strong>${esc(link.label)}</strong><span class="os-description">${esc(link.text)}</span>${link.href.startsWith("/") ? "" : '<span class="os-arrow" aria-hidden="true">↗</span>'}</a></li>`;
   }).join("");
   return `<div class="os-wrap"><section class="os-feature">
     <div><p class="os-kicker">${esc(nav?.label ?? site.name)}</p>
     <h1 class="os-title">${esc(data.title)}</h1>
     <p class="os-lede">${esc(data.intro)}</p>
-    <a class="os-primary" href="${esc(data.href)}">${esc(data.action)}<span class="os-arrow" aria-hidden="true">→</span></a></div>
+    <a class="os-primary" href="${esc(data.href)}">${esc(data.action)}</a></div>
     ${artwork(data.artwork)}
   </section>
   <ul class="os-directory">${links}</ul>

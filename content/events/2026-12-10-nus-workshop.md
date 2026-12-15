@@ -4,7 +4,7 @@ kind: workshop
 start: 2026-12-10
 confirmed: true
 time: 18:00–21:00
-venue: NUS · LT7A
+venue: NUS, LT7A
 with: [Tiny Tapeout]
 source: https://luma.com/h4ek2fpc
 summary: Participants described circuits in code and made chips that draw moving pictures on a screen.

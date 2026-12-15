@@ -55,7 +55,7 @@ export function prepareProgramme(event, today) {
   if (new Set(days.map(day => day.id)).size !== days.length)
     throw new ContentError(`${file}: duplicate programme day link ID`);
   const signup_links = days.filter(day => day.signup && !day.past).map(day => ({
-    label: `${p.signup_label} · ${day.short}`, href: day.signup,
+    label: `${p.signup_label} for ${day.short}`, href: day.signup,
   }));
   const time = days.filter(day => day.hours).map(day => `${day.weekday} ${day.hours}`).join("\n");
   return { ...event, data: { ...data, programme: { ...p, days }, end: days.at(-1).iso, time, signup_links } };
@@ -73,12 +73,14 @@ function dateRange(days) {
 
 function renderSession({ subject, hours, detail }) {
   const time = hours ? `<span class="hours">${esc(hours)}</span>` : '<span class="hours" aria-hidden="true"></span>';
-  const text = `<p class="subject">${esc(subject)}</p>`;
-  return `<li class="session">${time}${detail ? `<div>${text}<p class="detail">${inline(detail)}</p></div>` : text}</li>`;
+  // "Talk · Speaker" in the content: the speaker goes on its own line under the talk.
+  const [talk, ...who] = subject.split(" · ");
+  const text = `<p class="subject">${esc(talk)}</p>`, lines = [who.length && esc(who.join(", ")), detail && inline(detail)].filter(Boolean);
+  return `<li class="session">${time}${lines.length ? `<div>${text}${lines.map(line => `<p class="detail">${line}</p>`).join("")}</div>` : text}</li>`;
 }
 
 function renderDay(day) {
-  const heading = [day.weekday, day.label].filter(Boolean).join(" · ");
+  const heading = [day.weekday, day.label].filter(Boolean).join(", ");
   return `<section class="day" aria-labelledby="${day.id}">
     <h3 id="${day.id}"><span class="date">${esc(heading)}</span> ${day.dateText}</h3>
     <ol>
@@ -98,16 +100,16 @@ export function renderProgramme(template, event) {
   }
   const archive = days.at(-1).past;
   const dates = dateRange(days);
-  const kind = archive ? `${p.label} · ${p.archive_label}` : p.label;
+  const kind = archive ? `${p.label} ${p.archive_label.toLowerCase()}` : p.label;
   const dateText = dates.replace(/<[^>]+>/g, "");
   const links = days.filter(day => day.signup).map(day => {
-    const text = day.past ? `${day.short} · ${p.platform} ${p.archive_label.toLowerCase()}` : `${p.signup_label} · ${day.short}`;
+    const text = day.past ? `${p.platform} ${p.archive_label.toLowerCase()}, ${day.short}` : `${p.signup_label} for ${day.short}`;
     return `<a class="luma-rsvp" href="${esc(day.signup)}">${esc(text)} <span aria-hidden="true">↗</span></a>`;
   });
   const fields = {
     title: esc(title), summary: esc(summary), kind: esc(kind), dates, venue: esc(venue),
     address: esc([venue, p.location].filter(Boolean).join(", ") + "." + (!archive && p.visit ? " " + p.visit : "")),
-    description: esc(`${title} · ${kind} · ${dateText} · ${venue}. ${summary}`),
+    description: esc(`${title}, ${kind.toLowerCase()}, ${dateText}, ${venue}. ${summary}`),
     image_alt: esc(`${title}, ${dateText} at ${venue}.`),
     url: new URL(programmePath, "https://opensilicon.sg").href,
     registrations: links.length ? `<div class="luma-links">${links.join("\n        ")}</div>` : "",

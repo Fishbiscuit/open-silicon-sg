@@ -1,5 +1,5 @@
 ---
-label: Tiny Tapeout · Singapore 2026
+label: Tiny Tapeout Singapore 2026
 title: From first circuit to tapeout
 intro: Singapore’s Make Your Own Chip workshops took learners from drawing a transistor to seeing where their digital designs could fit on a shared chip.
 map_title: How a chip is shared

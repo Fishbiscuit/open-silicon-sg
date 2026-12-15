@@ -163,7 +163,7 @@ function nextSignup(events) {
 function heroNext(home, events) {
   const n = home.hero_next_label ? nextSignup(events) : "";
   if (!n) return "";
-  const when = [n.date, n.time].filter(Boolean).map(esc).join(" · ");
+  const when = [n.date, n.time].filter(Boolean).map(esc).join(", ");
   return `<div class="hero-next"><p><span class="hero-next-label">${esc(home.hero_next_label)}</span><b>${esc(n.title)}</b><span class="hero-next-when">${when}</span></p><div class="hero-next-actions"><a class="btn prime" href="${esc(n.signup)}" target="_blank" rel="noopener">Sign up</a>${n.more > 0 && home.hero_next_all ? `<a class="btn" href="#events">${esc(home.hero_next_all)}</a>` : ""}</div></div>`;
 }
 
@@ -187,7 +187,7 @@ function heroSection(home, hero, figs, site, events = []) {
   const end = endScene({ site, hero });
   layers.push(layer("end", 'data-layer="end"', { ...end, id: "end" }));
   const data = JSON.stringify({ beats, open: open.data, openCopy: hero.open ?? "", openTitle: hero.open_title ?? "", end: end.data, crystal: hero.crystal ?? "", crystalTitle: hero.crystal_title ?? "", finale: hero.finale, finaleTitle: hero.finale_title }).replace(/</g, "\\u003c");
-  const actions = (home.hero_actions ?? []).map((a, i) => `<a class="btn${i ? "" : " prime"}" href="${esc(a.href)}">${esc(a.label)}${i ? "" : '<span aria-hidden="true">→</span>'}</a>`).join("");
+  const actions = (home.hero_actions ?? []).map((a, i) => `<a class="btn${i ? "" : " prime"}" href="${esc(a.href)}">${esc(a.label)}</a>`).join("");
   const headline = emphasise(home.hero_title, home.hero_emphasis);
   return `
 <section class="hero iso" data-hero id="study" aria-labelledby="hero-title">
@@ -264,7 +264,7 @@ function sessionWhen(e, dates) {
   if (dates.length < 2) return when(e);
   const sorted = [...dates].sort(), years = new Set(sorted.map((d) => d.slice(0, 4)));
   const chip = (iso) => { const a = day(iso); return `<span class="ev-date">${a.d} ${MONTHS[a.m - 1]}${years.size > 1 ? ` ${a.y}` : ""}</span>`; };
-  return `<span class="ev-when"><span class="ev-dates">${sorted.map(chip).join("")}</span>${years.size === 1 ? `<small>${[...years][0]}${e.time ? ` · ${esc(e.time)}` : ""}</small>` : e.time ? `<small>${esc(e.time)}</small>` : ""}</span>`;
+  return `<span class="ev-when"><span class="ev-dates">${sorted.map(chip).join("")}</span>${years.size === 1 ? `<small>${[...years][0]}${e.time ? `, ${esc(e.time)}` : ""}</small>` : e.time ? `<small>${esc(e.time)}</small>` : ""}</span>`;
 }
 function upcomingSessions(events) {
   return sessions(events.filter(isUpcoming).sort((a, b) => a.data.start.localeCompare(b.data.start)));
@@ -292,7 +292,7 @@ function joinSection(home) {
   if (!home.join?.length) return "";
   const cards = home.join.map(({ label, text, action, href }) => {
     const content = `<h3>${esc(label)}</h3><p>${inline(text ?? "")}</p>`;
-    const link = action ? `<span class="join-action">${esc(action)} <span aria-hidden="true">→</span></span>` : "";
+    const link = action ? `<span class="join-action">${esc(action)}</span>` : "";
     return `<li>${href ? `<a href="${esc(href)}">${content}${link}</a>` : `<div>${content}</div>`}</li>`;
   }).join("");
   return `

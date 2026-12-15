@@ -30,7 +30,7 @@
     root.querySelector('figcaption').hidden = false;
     root.querySelector('.lesson-chip').style.setProperty('--remaining', 1 - done / steps.length);
     action.href = next ? next.href : '/chips/';
-    action.textContent = done ? (next ? action.dataset.resume : action.dataset.finish) + ' →' : initial;
+    action.textContent = done ? (next ? action.dataset.resume : action.dataset.finish) : initial;
     status.hidden = false;
   }
 

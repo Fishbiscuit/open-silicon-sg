@@ -1,5 +1,5 @@
 ---
-open_title: An open chip · shared run
+open_title: An open chip, shared run
 open_label: Open chip
 open: >
   Many designs can share a chip. When a design is published, anyone can
@@ -18,7 +18,7 @@ scrub_label: Move through the opening
 flip_hint: Tap an input to change it
 # The signed project's sheets, from the bottom up. Leave out for no labels.
 open_layers: [Silicon, Gates, Wiring, Top metal]
-crystal_title: Silicon crystal · element 14
+crystal_title: Silicon crystal, element 14
 crystal: >
   Silicon atoms form a crystal. In this view, neighbouring atoms sit
   0.235 nanometres apart.
@@ -42,7 +42,7 @@ summary: >
 objects:
   - figure: card
     label: Transit card
-    titles: [Transit card, Its chip opened, Inverter · open 130 nm cell]
+    titles: [Transit card, Its chip opened, Inverter in an open 130 nm cell]
     object: >
       A transit card has no battery. When you tap, the reader powers its chip
       through a loop of copper wire.
@@ -54,7 +54,7 @@ objects:
       called an inverter.
   - figure: cooker
     label: Rice cooker
-    titles: [Rice cooker, Its microcontroller opened, NAND gate · open 130 nm cell]
+    titles: [Rice cooker, Its microcontroller opened, NAND gate in an open 130 nm cell]
     object: >
       A programmable rice cooker reads a temperature sensor under the pot. A
       small computer controls the heat and cooking time.
@@ -66,7 +66,7 @@ objects:
       are 1.
   - figure: phone
     label: Phone
-    titles: [Phone, Its main processor opened, Memory cell · open 130 nm style]
+    titles: [Phone, Its main processor opened, Memory cell in open 130 nm style]
     object: >
       A phone can contain dozens of chips for processing, memory, storage,
       wireless signals, power and sensors.

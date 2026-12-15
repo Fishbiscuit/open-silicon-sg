@@ -16,7 +16,7 @@ function refresh() {
   const {mask, value} = displayState(kind, weights, Number(card.dataset.register || 0));
   const labels = gallery.dataset;
   const label = kind === "shift" ? labels.stored : labels.output;
-  card.querySelector("output").textContent = label + " " + value + (value > 9 && kind !== "shift" ? " · " + labels.dark : "");
+  card.querySelector("output").textContent = label + " " + value + (value > 9 && kind !== "shift" ? ", " + labels.dark : "");
   if (kind === "shift") toggles[0].textContent = labels.input + " " + weights[0];
   for (const node of all("[data-bar],[data-wire]")) {
     const index = Number(node.dataset.bar ?? node.dataset.wire);

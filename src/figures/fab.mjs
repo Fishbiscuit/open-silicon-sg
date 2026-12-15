@@ -535,7 +535,7 @@ export function fabScene({ W = 1200, H = 560, copy, site, checkImage = "", inlin
       ${inlineDrawing ? svg : ""}
       <div class="vignette" aria-hidden="true"></div><div class="grain" aria-hidden="true"></div>
       ${lensSvg()}
-      <div class="fab-corners" aria-hidden="true"><span style="top:0;left:0;color:var(--text)" data-fab-fig>Fig 4 · step 1 of ${STATIONS.length}</span><span style="top:0;right:0;text-transform:uppercase;letter-spacing:.12em" data-fab-title>${esc(STATIONS[0].name)}</span>${copy.readout ? `<span style="bottom:0;right:0">${esc(copy.readout)}</span>` : ""}</div>
+      <div class="fab-corners" aria-hidden="true"><span style="top:0;left:0;color:var(--text)" data-fab-fig>Fig 4, step 1 of ${STATIONS.length}</span><span style="top:0;right:0;text-transform:uppercase;letter-spacing:.12em" data-fab-title>${esc(STATIONS[0].name)}</span>${copy.readout ? `<span style="bottom:0;right:0">${esc(copy.readout)}</span>` : ""}</div>
     </div>
     <div class="fab-cap"><b data-fab-n>01</b><strong data-fab-name>${esc(STATIONS[0].name)}</strong><p data-fab-fact>${esc(STATIONS[0].fact)}</p></div>
     ${checkFigure(copy, checkImage)}
@@ -675,11 +675,11 @@ const FAB_JS = `
     shown = i;
     if (i === N) {
       nEl.textContent = "↺"; nameEl.textContent = D.closingLabel; factEl.textContent = D.closing;
-      figEl.textContent = "Fig 4 · the whole chain"; titleEl.textContent = D.closingTitle;
+      figEl.textContent = "Fig 4, the whole chain"; titleEl.textContent = D.closingTitle;
     } else {
       const st = D.stations[i];
       nEl.textContent = String(i + 1).padStart(2, "0"); nameEl.textContent = st.name; factEl.textContent = st.fact;
-      figEl.textContent = "Fig 4 · step " + (i + 1) + " of " + N; titleEl.textContent = st.name;
+      figEl.textContent = "Fig 4, step " + (i + 1) + " of " + N; titleEl.textContent = st.name;
 
     }
   }

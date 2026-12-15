@@ -8,7 +8,8 @@ const icons = {
 };
 export const icon = name => `<svg class="mk-icon" viewBox="0 0 16 16" aria-hidden="true">${icons[name]}</svg>`;
 
-export const arrow = '<span class="os-arrow" aria-hidden="true">→</span>';
+// How many came and how many chips were designed, small enough to sit in a row.
+export const tally = (name, number, words) => number ? `<span class="mk-tally" title="${number} ${words}">${icon(name)}${number}<span class="sr-only"> ${words}</span></span>` : '';
 
 export function photoImg(photo, { sizes = '(max-width:720px) 100vw, 50vw', eager = false, name = '' } = {}) {
   return `<img src="${photo.small.src}" srcset="${photo.small.src} 800w, ${photo.large.src} 1600w" sizes="${sizes}" width="${photo.large.width}" height="${photo.large.height}" alt="${esc(photo.alt)}"${eager ? ' fetchpriority="high"' : ' loading="lazy" decoding="async"'}${name || photo.focus ? ` style="${name ? `view-transition-name:${name};` : ''}${photo.focus ? `object-position:50% ${photo.focus}` : ''}"` : ''}>`;
@@ -43,7 +44,7 @@ const loop = ({ src, poster, width, height, label }) => [`<video muted loop play
   `<button type="button" class="mk-toggle" data-loop-toggle data-name="${esc(label)}" hidden><i aria-hidden="true"></i></button>`];
 
 // One event: its picture, its date and where it was.
-export const tile = ({ href, media, date, title, detail = '', map = false }) => `<li class="mk-event" data-reveal><a href="${esc(href)}"><div class="mk-photo${map ? ' mk-photo-map' : ''}">${media}${arrow}</div>
+export const tile = ({ href, media, date, title, detail = '', map = false }) => `<li class="mk-event" data-reveal><a href="${esc(href)}"><div class="mk-photo${map ? ' mk-photo-map' : ''}">${media}</div>
     <div class="mk-event-text">${date}<h3>${esc(title)}</h3>${detail ? `<p>${detail}</p>` : ''}</div></a></li>`;
 
 export const alsoTiles = () => `<ol class="mk-events mk-also">${also.map(item => tile({ href: item.href, media: item.photo ? photoImg(item.photo, { sizes: '(max-width:720px) 92vw, 32vw' }) : '', date: `<span class="mk-when">${esc(item.when)}</span>`, title: item.title })).join('')}</ol>`;
@@ -56,7 +57,7 @@ export function screenCard(design, { level = 'h3' } = {}) {
 }
 
 // The best designs in a row that moves along by itself.
-export const showcase = (title, id = '') => `<div data-drift><div class="mk-row"><h2${id ? ` id="${id}"` : ''}>${esc(title)}</h2><div class="mk-row-end"><button type="button" class="mk-toggle" data-drift-toggle data-name="${esc(title)}" hidden><i aria-hidden="true"></i></button><a class="os-primary" href="/designs/">${esc(copy.designs.best_action)} ${arrow}</a></div></div>
+export const showcase = (title, id = '') => `<div data-drift><div class="mk-row"><h2${id ? ` id="${id}"` : ''}>${esc(title)}</h2><div class="mk-row-end"><button type="button" class="mk-toggle" data-drift-toggle data-name="${esc(title)}" hidden><i aria-hidden="true"></i></button><a class="os-primary" href="/designs/">${esc(copy.designs.best_action)}</a></div></div>
     <ul class="mk-designs mk-rail">${best.map(d => screenCard(d)).join('')}</ul></div>`;
 
 // The people who taught, moving, with a link to every session they led.

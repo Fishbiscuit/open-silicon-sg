@@ -60,7 +60,7 @@ function tileMap(report) {
 
 const formatDay = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
 function eventRow(group) {
-  const dates = group.dates.map(date => `<time datetime="${date}">${formatDay.format(new Date(date))}</time>`).join(' · ');
+  const dates = group.dates.map(date => `<time datetime="${date}">${formatDay.format(new Date(date))}</time>`).join(', ');
   return `<li>
     <div><h3>${esc(group.title)}</h3><p>${esc(group.place)}</p></div>
     <div><p class="run-dates">${dates}</p><p>${esc(group.note)}</p></div>
@@ -104,7 +104,7 @@ export function renderReport() {
     <section class="run-note">
       <h2>${esc(report.learning)}</h2>
       <div><p>${esc(report.learning_intro)}</p><p>${esc(report.learning_next)}</p>
-      <a class="os-primary" href="${esc(report.exercise_link)}">${esc(report.exercise)} →</a></div>
+      <a class="os-primary" href="${esc(report.exercise_link)}">${esc(report.exercise)}</a></div>
     </section>
     <section class="run-note">
       <h2>${esc(report.examples)}</h2>

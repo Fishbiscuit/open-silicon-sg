@@ -30,16 +30,16 @@ function rows(doc, items, progress = false) {
 export function renderWorkshops() {
   const doc = copy('workshops');
   const d = doc.data;
-  const actions = `<a class="os-primary" href="${esc(d.resources[0].href)}">${esc(d.primary)} →</a>
+  const actions = `<a class="os-primary" href="${esc(d.resources[0].href)}">${esc(d.primary)}</a>
     <a class="os-link" href="/events/">${esc(d.secondary)}</a>`;
   const board = `<figure class="lesson-board"><a href="/workshops/chipdesign/present/#/board-magnifier">
     <img src="/workshops/chipdesign/assets/workshop-board/whole.webp" width="900" height="620" alt="${esc(d.alt)}">
-    <span>${esc(d.caption)} →</span></a></figure>`;
+    <span>${esc(d.caption)}</span></a></figure>`;
   return page(`${introduction(d, actions, board)}
     <section><h2>${esc(d.materials)}</h2><ul class="lesson-rows">${rows(doc, d.resources)}</ul></section>
     <section class="lesson-end"><div><h2>${esc(d.access)}</h2><p>${esc(d.offline)}</p>
-    <a href="/learn/">${esc(d.path)} →</a></div><div><h2>${esc(d.archive)}</h2>
-    <a href="/workshops/report/">${esc(d.report)} →</a><a href="/events/">${esc(d.events)} →</a></div></section>`);
+    <a href="/learn/">${esc(d.path)}</a></div><div><h2>${esc(d.archive)}</h2>
+    <a href="/workshops/report/">${esc(d.report)}</a><a href="/events/">${esc(d.events)}</a></div></section>`);
 }
 
 function lab(d) {
@@ -65,7 +65,7 @@ export function renderLearn() {
   const doc = copy('learn');
   const d = doc.data;
   const actions = `<a class="os-primary" data-continue data-resume="${esc(d.resume)}" data-finish="${esc(d.complete)}"
-    href="${esc(d.steps[0].href)}">${esc(d.start)} →</a>`;
+    href="${esc(d.steps[0].href)}">${esc(d.start)}</a>`;
   const diagram = `<figure class="lesson-chip">${asset('chip.svg')}
     <figcaption hidden><span data-count></span> ${esc(d.progress)}</figcaption></figure>`;
   return page(`${introduction(d, actions, diagram)}
@@ -76,8 +76,8 @@ export function renderLearn() {
     <h2>${esc(d.extension)}</h2></div><div><p>${esc(d.brief)}</p><p>${esc(d.build)}</p>
     <a href="${esc(d.template_url)}">${esc(d.template)} ↗</a></div></section>
     <section class="lesson-end"><h2>${esc(d.next)}</h2><div>
-    <a href="/workshops/chipdesign/reader/#layout-example">${esc(d.layout)} →</a>
-    <a href="/ite3/#workbench">${esc(d.exhibit)} →</a>
-    <a href="/#why">${esc(d.manufacture)} →</a></div></section>
+    <a href="/workshops/chipdesign/reader/#layout-example">${esc(d.layout)}</a>
+    <a href="/ite3/#workbench">${esc(d.exhibit)}</a>
+    <a href="/#why">${esc(d.manufacture)}</a></div></section>
     <script>${asset('progress.js')}</script>`);
 }

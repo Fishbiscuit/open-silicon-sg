@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { esc } from '../lib.mjs';
 import { inline, ContentError } from '../content.mjs';
 import { best, copy, designs, leadPhoto, lookupLink, pages, runs, workshops } from './data.mjs';
-import { alsoTiles, arrow, chipSearch, dayMonth, jump, longDate, peopleCards, photoImg, runMap, screenCard, showcase, stageLine, tile, when } from './parts.mjs';
+import { alsoTiles, chipSearch, dayMonth, jump, longDate, peopleCards, photoImg, runMap, screenCard, showcase, tally, stageLine, tile, when } from './parts.mjs';
 import { figures } from './figures.mjs';
 
 export const madeCss = readFileSync(new URL('./made.css', import.meta.url), 'utf8');
@@ -12,7 +12,7 @@ const count = (n, one) => `${n} ${one}${n === 1 ? '' : 's'}`;
 
 const total = size => workshops.reduce((sum, event) => sum + size(event), 0);
 const turnout = event => event.attendees && `${event.attendees} attendees`;
-const inside = event => [turnout(event), event.designs?.length && count(event.designs.length, 'design')].filter(Boolean).join(' · ');
+const inside = event => `<span class="mk-tallies">${tally('people', event.attendees, 'attendees')}${tally('chip', event.designs?.length, 'chips designed')}</span>`;
 
 function eventCard(event, i) {
   const media = event.photos[0]
@@ -27,7 +27,7 @@ export function renderEvents() {
     <header class="mk-head mk-head-photo"><div><h1 class="os-title">${esc(c.title)}</h1><p class="os-lede">${esc(c.intro)}</p></div>${leadPhoto ? photoImg(leadPhoto, { eager: true, sizes: '(max-width:720px) 92vw, 40vw' }) : ''}</header>
     ${jump([['people', 'Instructors'], ['workshops', c.workshops_title], ['also', c.also_title], ['made', copy.designs.title]])}
     <section class="mk-section" id="people"><h2>${esc(c.people_title)}</h2>${peopleCards()}</section>
-    <section class="mk-section" id="workshops"><div class="mk-row mk-totals"><h2>${esc(c.workshops_title)}</h2><p><strong>${total(event => Number(event.attendees ?? 0))}</strong> attendees</p><p><strong>${total(event => event.designs.length)}</strong> chips designed</p><a class="os-primary" href="/designs/">${esc(copy.designs.best_action)} ${arrow}</a></div><ol class="mk-events">${workshops.map(eventCard).join('')}</ol></section>
+    <section class="mk-section" id="workshops"><div class="mk-row mk-totals"><h2>${esc(c.workshops_title)}</h2><p><strong>${total(event => Number(event.attendees ?? 0))}</strong> attendees</p><p><strong>${total(event => event.designs.length)}</strong> chips designed</p><a class="os-primary" href="/designs/">${esc(copy.designs.best_action)}</a></div><ol class="mk-events">${workshops.map(eventCard).join('')}</ol></section>
     <section class="mk-section" id="also"><h2>${esc(c.also_title)}</h2>${alsoTiles()}</section>
     <section class="mk-section" id="made">${showcase(copy.designs.title)}</section>
   </div>`);
@@ -52,7 +52,7 @@ function lessons(event) {
   const steps = track.steps.map(({ name, text, figure, href }) => {
     if (!figures[figure]) throw new ContentError('content/events/index.md: unknown figure ' + figure);
     const body = `${figures[figure]}<h3>${esc(name)}</h3><p>${esc(text)}</p>`;
-    return `<li data-reveal>${href ? `<a href="${esc(href)}">${body}<span class="mk-go">${href.startsWith('/workshops/') ? 'Try it' : href === '/designs/' ? 'See examples' : 'Find a chip'} ${arrow}</span></a>` : body}</li>`;
+    return `<li data-reveal>${href ? `<a href="${esc(href)}">${body}<span class="mk-go">${href.startsWith('/workshops/') ? 'Try it' : href === '/designs/' ? 'See examples' : 'Find a chip'}</span></a>` : body}</li>`;
   }).join('');
   return `<section class="mk-section" id="learned"><h2>${esc(copy.events.learned_title)}</h2><ol class="mk-steps">${steps}</ol></section>`;
 }
@@ -67,7 +67,7 @@ function results(event) {
   const rest = event.designs.filter(d => !picked.has(d.id));
   return `<section class="mk-section mk-results" id="designs"><div class="mk-results-top"><div><h2>${count(event.designs.length, 'design')} from that day</h2>
       <p class="mk-lead">Lit up on the shared chip, ${esc(run.name)}. ${inline(copy.runs.answer)}</p>
-      <a class="os-primary" href="/my-chip/">Find my chip ${arrow}</a></div>${runMap(event.run, event.designs)}</div>
+      <a class="os-primary" href="/my-chip/">Find my chip</a></div>${runMap(event.run, event.designs)}</div>
     ${picks.length ? `<ul class="mk-designs">${picks.slice(0, 9).map(d => screenCard(d)).join('')}</ul>` : ''}
     ${rest.length ? `<details class="mk-more"><summary>${picks.length ? count(rest.length, 'more design') : 'All ' + count(rest.length, 'design')}</summary><ul>${rest.map(d => `<li><a href="${lookupLink(d)}">${esc(d.title)}</a></li>`).join('')}</ul></details>` : ''}</section>`;
 }
@@ -86,7 +86,7 @@ export function renderEvent(event) {
     <div class="mk-hero${hero ? '' : ' mk-hero-map'}">${hero ? photoImg(hero, { sizes: '(max-width:1296px) 100vw, 1200px', eager: true, name: vt(event) }) : runMap(event.run, event.designs, { eager: true })}</div>
     ${jump([event.videos.length && ['watch', c.watch_title], event.track && ['learned', c.learned_title], event.photos.length > 1 && ['photos', c.gallery_title], event.designs?.length && ['designs', 'Designs'], event.programme && ['programme', 'Programme']])}
     ${watch(event.videos)}${lessons(event)}${gallery(event.photos.slice(hero ? 1 : 0))}${results(event)}
-    ${event.programme ? `<section class="mk-section" id="programme"><h2>Programme</h2><a class="os-primary" href="/showcase/">Talks and exhibitors ${arrow}</a></section>` : ''}
+    ${event.programme ? `<section class="mk-section" id="programme"><h2>Programme</h2><a class="os-primary" href="/showcase/">Talks and exhibitors</a></section>` : ''}
     ${i >= 0 ? `<nav class="mk-next" aria-label="Other workshops">${step(previous, 'Previous workshop')}${step(next, 'Next workshop')}</nav>` : ''}
   </article>`);
 }

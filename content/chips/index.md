@@ -1,6 +1,6 @@
 ---
 title: Chip gallery
-kicker: Open Chip Lab · Tiny Tapeout SKY25b
+kicker: Open Chip Lab, Tiny Tapeout SKY25b
 lede: Three designs share one chip. Pick a circuit, change its inputs and watch the display respond.
 levels: [Wafer, Die, Circuit]
 scale: View scale
