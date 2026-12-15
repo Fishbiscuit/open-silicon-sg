@@ -45,7 +45,7 @@ const S = {
   site: { name: "string", wordmark: "string", wordmark_suffix: "string?", mark_symbol: "string?", mark_label: "string?", title: "string", social_description: "text?", social_image_alt: "text?", nav: "list", skip_label: "string?", footer_links: "list?", footer: "text?", footer_support_label: "string?", github: "url?", credits: "text", credits_label: "string?" },
   home: {
     hero_eyebrow: "string?", hero_title: "string", hero_emphasis: "string?", hero_lede: "text?", hero_actions: "list?", hero_next_label: "string?", hero_next_all: "string?", join_title: "string?", join: "list?",
-    events_eyebrow: "string?", events_title: "string", events_emphasis: "string?", events_intro: "text?", events_resources: "text?", events_follow: "text?", events_support_label: "string?",
+    events_eyebrow: "string?", events_title: "string", events_emphasis: "string?", events_intro: "text?", events_follow: "text?", events_support_label: "string?",
     designs_title: "string",
     hubs: "map?", about_eyebrow: "string?", about_title: "string", about_emphasis: "string?", about_text: "text", audiences: "list?",
   },

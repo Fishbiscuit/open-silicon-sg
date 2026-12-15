@@ -28,8 +28,8 @@ code{font:.88em var(--mono)}
 .schemes svg{display:none;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .schemes:not([data-current]) [data-scheme-icon=""],.schemes[data-current=""] [data-scheme-icon=""],.schemes[data-current="paper"] [data-scheme-icon="paper"],.schemes[data-current="imagery"] [data-scheme-icon="imagery"]{display:block}
 /* hero */
-.hero{position:relative;overflow:hidden;padding-block:clamp(24px,4vw,64px) 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));background:var(--bg)}
-.hero-grid{position:relative;display:grid;grid-template-columns:1fr;gap:clamp(24px,3vw,44px);max-width:1280px;margin:0 auto}
+.hero{position:relative;overflow:hidden;padding-block:clamp(20px,2.4vw,36px) clamp(24px,3vw,40px);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));background:var(--bg)}
+.hero-grid{position:relative;display:grid;grid-template-columns:1fr;gap:clamp(16px,1.6vw,24px);max-width:1280px;margin:0 auto}
 .hero-copy{min-width:0;text-align:center}
 .hero h1{font-family:var(--body);font-weight:600;font-size:clamp(43px,6vw,86px);line-height:1.03;letter-spacing:-.035em;color:var(--text-strong);max-width:18ch;margin:0 auto .3em;text-wrap:balance}
 .hero-emphasis{background-image:linear-gradient(transparent 60%,color-mix(in srgb,var(--accent) 22%,transparent) 60%);background-repeat:no-repeat;background-position:left bottom;background-size:0 100%}
@@ -184,6 +184,7 @@ code{font:.88em var(--mono)}
 .playback-actions{display:flex;justify-content:flex-end;gap:8px}
 .playback-actions .btn{min-width:94px;justify-content:center;padding-inline:10px;border-color:transparent}
 .playback-actions .btn:hover{color:var(--accent)}
+@media(min-width:721px){.playback{grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:20px}}
 /* circuits you can change */
 .bit.tap{cursor:pointer}
 .bit-hit{fill:transparent}
@@ -236,7 +237,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   .hero-actions .prime span,.join-action span{display:inline-block;transition:transform .22s var(--ease)}
   .hero-actions .prime:is(:hover,:focus-visible) span,.join a:is(:hover,:focus-visible) .join-action span{transform:translateX(4px)}
 }
-.block{padding-block:80px;border-top:1px solid var(--rule)}
+.block{padding-block:clamp(28px,3vw,44px);border-top:1px solid var(--rule)}
 .s-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:16px 56px;align-items:end;margin-bottom:34px}
 .s-head h2{font-family:var(--display);font-weight:500;font-size:clamp(32px,4.2vw,58px);line-height:1;color:var(--text-strong);margin:.35em 0 0;text-wrap:balance}
 .s-intro p{margin:0;max-width:60ch}
@@ -295,7 +296,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .dot-tl,.dot-tr{top:18.5714%}.dot-bl,.dot-br{top:81.4286%}
 .dot-tl,.dot-bl{left:calc(50% - 100px)}.dot-tr,.dot-br{left:calc(50% + 100px)}
 .aud-hub{position:absolute;z-index:1;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:96px;height:96px;background:var(--bg)}
-.join-section{border-top:1px solid var(--rule);padding-block:clamp(36px,5vw,64px)}
+.join-section{border-top:1px solid var(--rule);padding-block:clamp(28px,3vw,44px)}
 .join-section .wrap{max-width:1100px}
 .join-title{font-family:var(--display);font-weight:500;font-size:clamp(22px,2.6vw,32px);color:var(--text-strong);margin:0 0 14px}
 .join{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
@@ -308,7 +309,6 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .join a:hover .join-action{text-decoration:underline}
 @media (max-width:860px){
   .head-row>.schemes,.head-right{margin-left:auto}
-  .block{padding-block:56px}
   .s-head{grid-template-columns:1fr;align-items:start;margin-bottom:26px}
   .join{grid-template-columns:1fr}
   .aud{grid-template-columns:minmax(0,1fr) 56px minmax(0,1fr);grid-template-rows:repeat(2,minmax(140px,1fr));gap:104px 0}

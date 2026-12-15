@@ -91,6 +91,37 @@
     draw();
   }
 
+  // The showcase moves along by itself and goes round. It waits while someone is
+  // pointing at it, swiping it or using the keyboard in it.
+  for (const box of all("[data-drift]")) {
+    const rail = box.querySelector(".mk-rail"), button = box.querySelector("[data-drift-toggle]");
+    let stopped = still.matches, near = false, over = false, inside = false, until = 0, at = 0, last = 0, frame = 0;
+    const going = () => !stopped && near && !over && !inside;
+    const step = (now) => {
+      frame = 0;
+      if (!going()) return;
+      const passed = Math.min(50, now - last); last = now;
+      if (now < until) at = rail.scrollLeft;
+      else {
+        const width = rail.children[1].offsetLeft - rail.children[0].offsetLeft;
+        at += passed * .035;
+        if (rail.scrollWidth - rail.clientWidth - at < width) { rail.append(rail.firstElementChild); at -= width; }
+        rail.scrollLeft = at;
+      }
+      frame = requestAnimationFrame(step);
+    };
+    const update = () => { if (!frame) { last = performance.now(); at = rail.scrollLeft; frame = requestAnimationFrame(step); } };
+    const wait = () => { until = performance.now() + 2500; };
+    rail.addEventListener("pointerenter", (event) => { if (event.pointerType === "mouse") { over = true; update(); } });
+    rail.addEventListener("pointerleave", () => { over = false; update(); });
+    rail.addEventListener("focusin", (event) => { inside = event.target.matches(":focus-visible"); update(); });
+    rail.addEventListener("focusout", () => { inside = false; update(); });
+    for (const type of ["touchstart", "touchmove", "touchend", "wheel"]) rail.addEventListener(type, wait, { passive: true });
+    button.addEventListener("click", () => { stopped = !stopped; label(button, stopped); update(); });
+    new IntersectionObserver(([entry]) => { near = entry.isIntersecting; update(); }, { threshold: 0.3 }).observe(rail);
+    label(button, stopped);
+  }
+
   // Photos open in place, with arrow keys and swipes to move along.
   for (const viewer of all(".mk-viewer")) {
     const links = all("[data-photo]"), image = viewer.querySelector("img"), caption = viewer.querySelector("p");

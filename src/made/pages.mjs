@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { esc } from '../lib.mjs';
 import { inline, ContentError } from '../content.mjs';
 import { best, copy, designs, leadPhoto, lookupLink, pages, runs, workshops } from './data.mjs';
-import { alsoTiles, arrow, chipSearch, dayMonth, jump, longDate, peopleCards, photoImg, runMap, screenCard, stageLine, tile, when } from './parts.mjs';
+import { alsoTiles, arrow, chipSearch, dayMonth, jump, longDate, peopleCards, photoImg, runMap, screenCard, showcase, stageLine, tile, when } from './parts.mjs';
 import { figures } from './figures.mjs';
 
 export const madeCss = readFileSync(new URL('./made.css', import.meta.url), 'utf8');
@@ -29,7 +29,7 @@ export function renderEvents() {
     <section class="mk-section" id="people"><h2>${esc(c.people_title)}</h2>${peopleCards()}</section>
     <section class="mk-section" id="workshops"><div class="mk-row mk-totals"><h2>${esc(c.workshops_title)}</h2><p><strong>${total(event => Number(event.attendees ?? 0))}</strong> attendees</p><p><strong>${total(event => event.designs.length)}</strong> chips designed</p><a class="os-primary" href="/designs/">${esc(copy.designs.best_action)} ${arrow}</a></div><ol class="mk-events">${workshops.map(eventCard).join('')}</ol></section>
     <section class="mk-section" id="also"><h2>${esc(c.also_title)}</h2>${alsoTiles()}</section>
-    <section class="mk-section" id="made"><div class="mk-row"><h2>${esc(copy.designs.title)}</h2><a class="os-primary" href="/designs/">${esc(copy.designs.best_action)} ${arrow}</a></div><ul class="mk-designs mk-rail">${best.map(d => screenCard(d)).join('')}</ul></section>
+    <section class="mk-section" id="made">${showcase(copy.designs.title)}</section>
   </div>`);
 }
 

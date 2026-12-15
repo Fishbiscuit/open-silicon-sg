@@ -1,6 +1,12 @@
 // Pieces shared by the home page, the event pages, the designs page and the chip lookup.
 import { esc } from '../lib.mjs';
-import { also, copy, people, runs, designLink, longDate, dayMonth, picture } from './data.mjs';
+import { also, best, copy, people, runs, designLink, longDate, dayMonth, picture } from './data.mjs';
+
+const icons = {
+  people: '<circle cx="8" cy="5" r="3"/><path d="M2 14.5c0-3.6 2.5-5.5 6-5.5s6 1.9 6 5.5"/>',
+  chip: '<rect x="3.5" y="3.5" width="9" height="9"/><path d="M6 3.5V1M10 3.5V1M6 15v-2.5M10 15v-2.5M3.5 6H1M3.5 10H1M15 6h-2.5M15 10h-2.5"/>',
+};
+export const icon = name => `<svg class="mk-icon" viewBox="0 0 16 16" aria-hidden="true">${icons[name]}</svg>`;
 
 export const arrow = '<span class="os-arrow" aria-hidden="true">→</span>';
 
@@ -48,6 +54,10 @@ export function screenCard(design, { level = 'h3' } = {}) {
     : design.still ? [`<img src="${design.still.src}" width="${design.still.width}" height="${design.still.height}" alt="Layout of ${esc(design.title)}" loading="lazy" decoding="async">`, ''] : ['', ''];
   return `<li class="mk-design"><a href="${designLink(design)}">${media}<span class="mk-cap"><${level}>${esc(design.title)}</${level}><span class="mk-maker">${esc(design.maker)}</span></span></a>${toggle}<p>${esc(design.text)}</p></li>`;
 }
+
+// The best designs in a row that moves along by itself.
+export const showcase = (title, id = '') => `<div data-drift><div class="mk-row"><h2${id ? ` id="${id}"` : ''}>${esc(title)}</h2><div class="mk-row-end"><button type="button" class="mk-toggle" data-drift-toggle data-name="${esc(title)}" hidden><i aria-hidden="true"></i></button><a class="os-primary" href="/designs/">${esc(copy.designs.best_action)} ${arrow}</a></div></div>
+    <ul class="mk-designs mk-rail">${best.map(d => screenCard(d)).join('')}</ul></div>`;
 
 // The people who taught, moving, with a link to every session they led.
 export const peopleCards = () => `<ul class="mk-people">${people.map(person => `<li data-reveal>${person.video ? loop({ src: person.video.src, poster: person.video.poster.src, width: person.video.poster.width, height: person.video.poster.height, label: person.video.alt }).join('') : ''}

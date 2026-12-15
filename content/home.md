@@ -15,16 +15,15 @@ join:
     href: /community/
   - label: Work with us
     text: Bring a workshop to your school, lend equipment or share your manufacturing expertise.
-    action: ops@qedenterprise.com
-    href: mailto:ops@qedenterprise.com
+    action: qz@opensilicon.sg
+    href: mailto:qz@opensilicon.sg
 
-events_eyebrow: Events
+events_eyebrow: Events & activities
 events_title: Make Your Own Chip
 events_emphasis: Chip
 events_intro: >
   Eleven Tiny Tapeout workshops in Singapore, from drawing a transistor to
-  sending a design to be made.
-events_resources: "[Explore the workshop](/workshops/) · [Read the report](/workshops/report/)"
+  sending a design to be made. [Read the report](/workshops/report/)
 events_follow: "Follow [Open Silicon SG on Telegram](https://t.me/opensiliconsg) for new dates."
 events_support_label: Workshops supported by
 
@@ -77,10 +76,10 @@ hubs:
         href: /events/
       - label: Share a design
         text: Send a link to your project and a few lines about what it does.
-        href: mailto:ops@qedenterprise.com?subject=Chip%20gallery
+        href: mailto:qz@opensilicon.sg?subject=Chip%20gallery
       - label: Help run a workshop
         text: Tell us what you’d like to teach or where you could host a class.
-        href: mailto:ops@qedenterprise.com?subject=Workshop
+        href: mailto:qz@opensilicon.sg?subject=Workshop
   about:
     title: Making chips together
     intro: Open Silicon SG brings chip design into classrooms, museums and community spaces in Singapore. We use open tools so people can learn from each other’s designs.

@@ -430,9 +430,9 @@ export function fabScene({ W = 1200, H = 560, copy, site, checkImage = "", inlin
   const svg = `<svg class="iso-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="A long bench with thirteen stations, from a cut block of quartz-bearing ground to a phone on a lit plinth. A carrier rides the conveyor in front and its load changes at each station; each station's output stays on a pedestal beside the line." preserveAspectRatio="xMidYMid meet">${defs}<g class="cam">${ground.join("")}${stationSvg}${conveyor.join("")}<g class="carrier" data-u="${r2(ux)} ${r2(uy)}">${carrier}</g>${frontSvg}${peds.join("")}<g class="fx">${fxSvg}</g>${loop}</g></svg>`;
 
   const css = `
-.fab{position:relative;padding-block:80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));border-top:1px solid var(--rule);background:radial-gradient(70% 60% at 50% 40%,var(--stage-glow),transparent 75%),var(--bg)}
+.fab{position:relative;padding-block:clamp(28px,3vw,44px);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));border-top:1px solid var(--rule);background:radial-gradient(70% 60% at 50% 40%,var(--stage-glow),transparent 75%),var(--bg)}
 .fab-inner{max-width:1280px;margin:0 auto}
-.fab-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:16px 56px;align-items:end;margin-bottom:34px}
+.fab-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:16px 56px;align-items:end;margin-bottom:24px}
 .fab-head h2{font-family:var(--display);font-weight:500;font-size:clamp(32px,4.2vw,58px);line-height:1;color:var(--text-strong);margin:.35em 0 0;text-wrap:balance}
 .fab-head>p{margin:0;max-width:60ch;color:var(--text)}
 .fab-stage{position:relative;aspect-ratio:${W}/${H};width:100%;border:1px solid var(--rule);overflow:hidden;background:var(--stage)}
@@ -515,7 +515,7 @@ export function fabScene({ W = 1200, H = 560, copy, site, checkImage = "", inlin
 .fab-cap b{font:500 13px/1 var(--mono);color:var(--warm);letter-spacing:.06em}
 .fab-cap strong{font-family:var(--display);font-weight:500;font-size:22px;color:var(--white)}
 .fab-cap p{grid-column:2;margin:0;color:var(--text-strong);font-size:clamp(15px,1.2vw,17px)}
-@media (max-width:860px){.fab{padding-block:56px}.fab-head{grid-template-columns:1fr;align-items:start;margin-bottom:26px}}
+@media (max-width:860px){.fab-head{grid-template-columns:1fr;align-items:start;margin-bottom:20px}}
 @media (max-width:640px){.fab-stage{aspect-ratio:4/3}.fab-corners>span:not(:first-child){display:none}}
 @media (max-width:450px){.fab-cap{min-height:7.1em}}
 @media (max-width:345px){.fab-cap{min-height:8.6em}}
